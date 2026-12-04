@@ -1,0 +1,73 @@
+# Joe Bartolozzi Clipper
+
+Turns a VOD into vertical (1080x1920) short clips that are edited heavily for retention.
+
+## Workflow (with Claude)
+
+1. **You** send a YouTube link or upload the video file.
+2. **Scan**: `python scan.py <link-or-file> --name vod1`
+   writes `work/vod1/candidates.md`, the top ~40 moments ranked by:
+   - loudness spikes above his normal level (yelling, raging, laughing)
+   - caption tags `[laughter]`, `[screaming]` and bleeped swears `[ __ ]`
+   - rage, funny and hype trigger words, plus repetition ("no no no", "what what")
+   - fast talking bursts, and a quiet → loud build (set-up → payoff)
+   - live chat spikes and "LMAO / 💀 / KEKW" (YouTube live VODs)
+3. **Claude picks the clips.** I read the candidates and the transcript and look at frames. Then I write
+   `plans/vod1.json` with a hook, rise and payoff for each clip, the title, the sound effect cues, emphasized words, the layout and the music mood.
+4. **Render**: `python render.py plans/vod1.json` writes `out/<clip>.mp4` and `out/<clip>.txt`. The text file holds the
+   title, hashtags and the music credit you must paste into the description.
+
+Use `--preview` for a fast low-quality test render. Use `--only <id>` to re-render one clip.
+
+## What every clip gets automatically
+| Moment | Sound | Visual |
+|---|---|---|
+| 0:00 (hook) | `fahhh` | zoom-in slam |
+| every cut | `camera flash` | white flash |
+| ~2.8 s before payoff | `metallic riser` (music dips) | – |
+| payoff | `bass impact` | zoom punch and shake |
+| cues Claude places | `vineboom` / `right` / `wrong` | zoom or shake |
+| during the rise (after the hook, before the riser) | `pop` | red **SUBSCRIBE / for more Joe** pops up at the bottom for 2.4 s |
+
+- Played 1.12x by default; pitch stays natural.
+- Word-by-word captions: the active word is yellow and emphasized words are red and bigger. Captions pop in.
+- Title box during the hook, slow push-in on every shot, and a progress bar.
+- Royalty-free music (Kevin MacLeod, CC-BY) picked by mood (`funny`, `rage`, `sneaky`, `awkward`),
+  ducked under his voice, and loudness-normalized to -14 LUFS.
+
+## Thumbnails
+Every clip also gets `out/<clip>_thumb.jpg` (1080x1920). It's picked automatically: frames every 0.2 s are scored by
+face size, sharpness and how loud he is at that moment (yelling or laughing = the most expressive face), with a boost
+around the payoff. The frame gets punchier colour and contrast, a vignette, a zoom on the face and huge yellow
+text (`thumb_text` in the plan, else `hook_text`). Text stays in the centre so TikTok's 3:4 grid crop doesn't cut it.
+Override with `"thumb": {"t": <source sec>, "text": "..."}`, or `"thumb": false`.
+Subscribe pop-up: `"subscribe": false` to turn it off, or `{"t": <source sec>, "text": "...", "sub": "..."}`.
+
+## Layouts
+- `split`: his webcam on top and the gameplay or the video he's reacting to below. The webcam overlay is found automatically
+  (face detection plus the overlay's straight borders) and kept out of the bottom panel.
+- `facecam`: only his camera, filling the screen.
+- `full`: the whole frame with blurred bars.
+Set `"facecam": [x,y,w,h]` in the plan to override the detection.
+
+## Credits
+- Cut-point snapping adapted from [OpenShorts](https://github.com/mutonby/openshorts) (MIT).
+
+## Setup
+```
+pip install -r requirements.txt     # also needs ffmpeg and node (for yt-dlp)
+```
+Assets live in `assets/`: `sfx/`, `music/<mood>/`, `fonts/`, `models/yunet.onnx`.
+
+## Getting a VOD
+YouTube blocks downloads from cloud servers, so download the VOD on your own computer and upload the file:
+```
+yt-dlp -f "bv*[height<=720]+ba/b[height<=720]" --merge-output-format mp4 -o "joe_vod.mp4" "<youtube link>"
+ffmpeg -i joe_vod.mp4 -vf scale=-2:540 -c:v libx264 -preset ultrafast -crf 32 -c:a aac -b:a 96k joe_small.mp4   # optional: smaller upload
+```
+
+## Asset credits
+- Music: Kevin MacLeod (incompetech.com), CC BY 4.0. Each clip's `.txt` includes the credit line for the description.
+- Fonts: Montserrat, Anton, Bangers (Google Fonts, SIL Open Font License).
+- Face detection: YuNet from opencv_zoo.
+- Sound effects: free meme sounds from myinstants.com.

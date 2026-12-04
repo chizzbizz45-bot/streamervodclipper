@@ -1,0 +1,71 @@
+{
+  "video": "work/test/stream.mp4",
+  "clips": [
+    {
+      "id": "test_split",
+      "layout": "split",
+      "segments": [
+        {
+          "start": 28.6,
+          "end": 30.3,
+          "role": "hook"
+        },
+        {
+          "start": 19.0,
+          "end": 32.0,
+          "role": "main"
+        }
+      ],
+      "payoff": 28.6,
+      "hook_text": "THE FASTEST HIRE IN HISTORY",
+      "speed": 1.12,
+      "music": "funny",
+      "events": [
+        {
+          "t": 24.3,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 29.9,
+          "sfx": "right",
+          "fx": "zoom"
+        }
+      ],
+      "emphasis": [
+        "vacancy",
+        "fortunate"
+      ],
+      "thumb_text": "HIRED IN 2 SECONDS?!"
+    },
+    {
+      "id": "test_facecam",
+      "layout": "facecam",
+      "facecam": [
+        40,
+        680,
+        480,
+        360
+      ],
+      "segments": [
+        {
+          "start": 19.0,
+          "end": 31.0,
+          "role": "main"
+        }
+      ],
+      "payoff": 28.6,
+      "hook_text": "HE SAID WHAT",
+      "music": "rage",
+      "events": [
+        {
+          "t": 21.2,
+          "sfx": "wrong",
+          "fx": "shake"
+        }
+      ],
+      "thumb_text": "HE LOST IT"
+    }
+  ],
+  "words": "work/teststream/words.json"
+}

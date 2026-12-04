@@ -1,0 +1,7 @@
+faster-whisper
+opencv-python-headless
+numpy
+soundfile
+Pillow
+yt-dlp
+yt-dlp-ejs
