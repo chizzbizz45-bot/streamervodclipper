@@ -60,10 +60,15 @@ pip install -r requirements.txt     # also needs ffmpeg and node (for yt-dlp)
 Assets live in `assets/`: `sfx/`, `music/<mood>/`, `fonts/`, `models/yunet.onnx`.
 
 ## Getting a VOD
-YouTube blocks downloads from cloud servers, so download the VOD on your own computer and upload the file:
+YouTube blocks downloads from cloud servers, so the VOD is downloaded on your own computer.
+
+**Windows: double-click `get_vod.bat`.** It installs yt-dlp and ffmpeg the first time (then asks you to run it again),
+asks for the YouTube link and an optional start/end time, deletes the previous `joe_vod.mp4`, downloads a 480p
+copy (small enough to upload, no shrinking needed) and opens the folder with the file selected.
+
+Manual equivalent:
 ```
-yt-dlp -f "bv*[height<=720]+ba/b[height<=720]" --merge-output-format mp4 -o "joe_vod.mp4" "<youtube link>"
-ffmpeg -i joe_vod.mp4 -vf scale=-2:540 -c:v libx264 -preset ultrafast -crf 32 -c:a aac -b:a 96k joe_small.mp4   # optional: smaller upload
+yt-dlp -f "bv*[height<=480]+ba/b[height<=480]" --merge-output-format mp4 -o "joe_vod.mp4" "<youtube link>"
 ```
 
 ## Asset credits
