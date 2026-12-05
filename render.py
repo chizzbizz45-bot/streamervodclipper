@@ -757,6 +757,9 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
                 cv2.rectangle(frame, (0, SPLIT_TOP - 3), (W, SPLIT_TOP + 3), (0, 0, 0), -1)
             elif layout == "facecam":
                 frame = zoom(cover(src, fc or [0, 0, sw, sh], W, H, focus), push)
+            elif layout == "track" and s.get("box"):
+                bx = s["box"]  # fractional [x, y, w, h] of the source, shown whole with blurred bars
+                frame = zoom(fit_blur(src, [bx[0] * sw, bx[1] * sh, bx[2] * sw, bx[3] * sh], W, H), push)
             elif layout == "track" and s.get("view") == "fit":
                 frame = zoom(fit_blur(src, [0, 0, sw, sh], W, H), push)
             elif layout == "track":

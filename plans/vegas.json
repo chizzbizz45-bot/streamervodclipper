@@ -80,13 +80,25 @@
         },
         {
           "start": 33.2,
-          "end": 51.6,
+          "end": 42.2,
+          "role": "main",
+          "view": "fit"
+        },
+        {
+          "start": 46.8,
+          "end": 53.5,
+          "role": "main",
+          "view": "fit"
+        },
+        {
+          "start": 53.5,
+          "end": 62.0,
           "role": "main",
           "view": "fit"
         }
       ],
-      "payoff": 49.6,
-      "hook_text": "$5K ON ONE ROULETTE SPIN",
+      "payoff": 53.3,
+      "hook_text": "$5K ON BLACK\u2026 WAIT FOR IT",
       "thumb_text": "$5K ON ONE SPIN",
       "speed": 1.15,
       "music": "sneaky",
@@ -97,9 +109,14 @@
           "fx": "zoom"
         },
         {
-          "t": 36.5,
-          "sfx": "flash",
-          "fx": "flash"
+          "t": 48.4,
+          "sfx": "wrong",
+          "fx": "shake"
+        },
+        {
+          "t": 59.4,
+          "sfx": "right",
+          "fx": "zoom"
         }
       ],
       "emphasis": [
@@ -109,7 +126,7 @@
         "no"
       ],
       "tags": "#vegas #casino #roulette #jynxzi #lospollostv",
-      "description": "Joe's Vegas stream: thousands riding on black.",
+      "description": "Joe's Vegas stream: thousands on one roulette spin. Watch the reaction.",
       "thumb": {
         "t": 6.0
       }
@@ -169,17 +186,20 @@
         {
           "start": 35.8,
           "end": 38.95,
-          "role": "hook"
+          "role": "hook",
+          "view": "fit"
         },
         {
           "start": 17.4,
           "end": 22.6,
-          "role": "main"
+          "role": "main",
+          "view": "fit"
         },
         {
           "start": 30.35,
           "end": 39.1,
-          "role": "main"
+          "role": "main",
+          "view": "fit"
         }
       ],
       "payoff": 37.5,
