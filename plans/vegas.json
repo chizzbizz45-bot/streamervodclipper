@@ -1,0 +1,223 @@
+{
+  "clips": [
+    {
+      "id": "vegas_20k_flip",
+      "video": "work/vegas/v/20k_1080.mp4",
+      "words": "work/vegas/v/20k.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 41.8,
+          "end": 44.6,
+          "role": "hook"
+        },
+        {
+          "start": 31.0,
+          "end": 46.5,
+          "role": "main"
+        },
+        {
+          "start": 63.2,
+          "end": 68.85,
+          "role": "main"
+        }
+      ],
+      "payoff": 41.96,
+      "hook_text": "THEY NEEDED A 3 FOR $20,000",
+      "thumb_text": "+$20,000 ON ONE FLIP",
+      "speed": 1.15,
+      "music": "rage",
+      "events": [
+        {
+          "t": 32.0,
+          "sfx": "wrong",
+          "fx": "shake"
+        },
+        {
+          "t": 39.1,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 67.35,
+          "sfx": "right",
+          "fx": "zoom"
+        }
+      ],
+      "emphasis": [
+        "three",
+        "yes",
+        "20,000",
+        "jynxzi"
+      ],
+      "tags": "#vegas #casino #baccarat #jynxzi #lospollostv",
+      "description": "Joe's Vegas stream: everything on one baccarat flip, and they needed a 3.",
+      "fix": {
+        "J": "JYNXZI!",
+        "C": "",
+        "Jacy": "JYNXZI!",
+        "JC": "JYNXZI!"
+      },
+      "thumb": {
+        "t": 45.8
+      }
+    },
+    {
+      "id": "vegas_5k_spin",
+      "video": "work/vegas/v/roul_1080.mp4",
+      "words": "work/vegas/v/roul.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 39.2,
+          "end": 41.1,
+          "role": "hook"
+        },
+        {
+          "start": 26.9,
+          "end": 29.3,
+          "role": "main"
+        },
+        {
+          "start": 33.2,
+          "end": 51.6,
+          "role": "main",
+          "view": "fit"
+        }
+      ],
+      "payoff": 49.6,
+      "hook_text": "$5K ON ONE ROULETTE SPIN",
+      "thumb_text": "$5K ON ONE SPIN",
+      "speed": 1.15,
+      "music": "sneaky",
+      "events": [
+        {
+          "t": 28.1,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 36.5,
+          "sfx": "flash",
+          "fx": "flash"
+        }
+      ],
+      "emphasis": [
+        "5K",
+        "black",
+        "please",
+        "no"
+      ],
+      "tags": "#vegas #casino #roulette #jynxzi #lospollostv",
+      "description": "Joe's Vegas stream: thousands riding on black.",
+      "thumb": {
+        "t": 6.0
+      }
+    },
+    {
+      "id": "vegas_semi_truck",
+      "video": "work/vegas/v/biden_1080.mp4",
+      "words": "work/vegas/v/biden.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 23.45,
+          "end": 25.25,
+          "role": "hook"
+        },
+        {
+          "start": 12.0,
+          "end": 25.6,
+          "role": "main"
+        }
+      ],
+      "payoff": 23.5,
+      "hook_text": "BRO FORGOT THE BREATHALYZER",
+      "thumb_text": "I'M SO DRUNK",
+      "speed": 1.12,
+      "music": "funny",
+      "events": [
+        {
+          "t": 14.5,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 25.0,
+          "sfx": "vineboom",
+          "fx": "zoom_shake"
+        }
+      ],
+      "emphasis": [
+        "drunk",
+        "breathalyzer",
+        "semi",
+        "truck"
+      ],
+      "fix": {
+        "Bartlett": "Bart"
+      },
+      "tags": "#vegas #casino #jynxzi #lospollostv",
+      "description": "Joe's Vegas stream: he's with Joe Bart, so obviously he can drive a semi truck."
+    },
+    {
+      "id": "vegas_hamsters",
+      "video": "work/vegas/v/hamster_1080.mp4",
+      "words": "work/vegas/v/hamster.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 35.8,
+          "end": 38.95,
+          "role": "hook"
+        },
+        {
+          "start": 17.4,
+          "end": 22.6,
+          "role": "main"
+        },
+        {
+          "start": 30.35,
+          "end": 39.1,
+          "role": "main"
+        }
+      ],
+      "payoff": 37.5,
+      "hook_text": "HIS HAMSTERS DID WHAT??",
+      "thumb_text": "MY HAMSTERS ATE EACH OTHER",
+      "speed": 1.12,
+      "music": "awkward",
+      "events": [
+        {
+          "t": 18.4,
+          "sfx": "wrong",
+          "fx": "shake"
+        },
+        {
+          "t": 31.5,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 38.8,
+          "sfx": "vineboom",
+          "fx": "zoom_shake"
+        }
+      ],
+      "emphasis": [
+        "hamsters",
+        "ate",
+        "eat",
+        "other"
+      ],
+      "tags": "#vegas #jynxzi #lospollostv #storytime",
+      "description": "Joe's Vegas stream: a hamster story nobody asked for.",
+      "fix": {
+        "1": "ONE",
+        "-8": "ATE",
+        "-1": "ONE",
+        "ADL": ""
+      }
+    }
+  ]
+}

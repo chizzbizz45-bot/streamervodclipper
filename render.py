@@ -444,6 +444,15 @@ def best_thumb_time(video, tl, fc, sw, sh, payoff_src):
     return best[1]
 
 
+def face_x(frame):
+    """x centre of the most prominent face (size x confidence), or None."""
+    faces = detect_faces(frame)
+    if not faces:
+        return None
+    f = max(faces, key=lambda f: f[2] * f[3] * f[4])
+    return f[0] + f[2] / 2
+
+
 def make_thumb(video, t, layout, fc, focus, content, cfocus, fit, sw, sh, text, path):
     fr = grab(video, t, sw, sh)
     if fr is None:
@@ -458,6 +467,10 @@ def make_thumb(video, t, layout, fc, focus, content, cfocus, fit, sw, sh, text, 
         ty = top_h
     elif layout == "facecam":
         img = zoom(cover(fr, fc or [0, 0, sw, sh], W, H, focus), 1.18)
+        ty = 1320
+    elif layout == "track":
+        fx = focus[0] if focus else face_x(fr)
+        img = zoom(cover(fr, [0, 0, sw, sh], W, H, (fx if fx is not None else sw / 2, sh / 2)), 1.12)
         ty = 1320
     else:
         img = fit_blur(fr, content, W, H)
@@ -653,6 +666,18 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
             for c in cut_times:
                 if w["s"] < c < w["e"]:
                     w["e"] = c
+        fixes = {k.upper(): v for k, v in clip.get("fix", {}).items()}  # e.g. {"Bartlett": "Bart"}
+        for w in words:
+            k = re.sub(r"[^\w'-]", "", w["w"]).upper()
+            if k in fixes:
+                w["w"] = w["w"].replace(re.sub(r"[^\w'-]", "", w["w"]), fixes[k]) if fixes[k] else ""
+        merged = []
+        for w in words:
+            if merged and re.match(r"^[,.]?\d", w["w"]) and w["w"][0] in ",." and merged[-1]["w"][-1:].isdigit():
+                merged[-1] = dict(merged[-1], w=merged[-1]["w"] + w["w"], e=w["e"])
+            elif w["w"].strip():
+                merged.append(w)
+        words = merged
         groups = group_words(words)
         json.dump(words, open(os.path.join(tmp, "words.json"), "w"))
     else:
@@ -677,8 +702,8 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     fit = clip.get("content_fit", "fill")
     cfocus = avoid_box(content, fc if layout == "split" else None, W, H - SPLIT_TOP)
     title = title_img(clip["hook_text"]) if clip.get("hook_text") else None
-    cap_y = {"split": SPLIT_TOP + 10, "facecam": 1300, "full": 1450}[layout]
-    title_y = {"split": SPLIT_TOP + 260, "facecam": 1600, "full": 300}[layout]
+    cap_y = {"split": SPLIT_TOP + 10, "facecam": 1300, "full": 1450, "track": 1330}[layout]
+    title_y = {"split": SPLIT_TOP + 260, "facecam": 1600, "full": 300, "track": 330}[layout]
     title_until = total if clip.get("title_mode") == "always" else max(3.0, tl[0]["o1"] if len(tl) > 1 else 0)
 
     def fx_at(t):
@@ -710,7 +735,9 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",
          "-movflags", "+faststart", os.path.join(outdir, f"{cid}.mp4")], stdin=subprocess.PIPE)
     fi = 0
+    track_x, fixed_x = None, clip.get("focus_x")
     for s in tl:
+        track_x = tgt_x = None  # each cut re-centres on the new shot
         nf = int(round((s["o1"] - s["o0"]) * FPS))
         frames = read_frames(video, s["start"], s["end"] - s["start"] + 0.2, speed, sw, sh)
         last = None
@@ -730,6 +757,23 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
                 cv2.rectangle(frame, (0, SPLIT_TOP - 3), (W, SPLIT_TOP + 3), (0, 0, 0), -1)
             elif layout == "facecam":
                 frame = zoom(cover(src, fc or [0, 0, sw, sh], W, H, focus), push)
+            elif layout == "track" and s.get("view") == "fit":
+                frame = zoom(fit_blur(src, [0, 0, sw, sh], W, H), push)
+            elif layout == "track":
+                # IRL: full-screen 9:16 crop that follows the biggest face, smoothed like a camera operator
+                if s.get("focus_x") is not None:
+                    track_x = s["focus_x"] * sw
+                elif fixed_x is not None:
+                    track_x = fixed_x * sw
+                elif k % 10 == 0:
+                    target = face_x(src)
+                    if target is not None:
+                        track_x = target if track_x is None else track_x
+                        tgt_x = target
+                if fixed_x is None and tgt_x is not None:
+                    track_x += (tgt_x - track_x) * 0.07
+                cx = track_x if track_x is not None else sw / 2
+                frame = zoom(cover(src, [0, 0, sw, sh], W, H, (cx, sh / 2)), push)
             else:
                 frame = zoom(fit_blur(src, content, W, H), push)
             z, ox, oy, flash = fx_at(t)
@@ -783,6 +827,8 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
             tt = best_thumb_time(video, tl, fc if layout == "split" else (fc if layout == "facecam" else None),
                                  sw, sh, clip.get("payoff"))
         ttext = th.get("text", clip.get("thumb_text", clip.get("hook_text", "")))
+        if th.get("focus_x") is not None:
+            focus = (th["focus_x"] * sw, sh / 2)
         tp = make_thumb(video, tt, layout, fc, focus, content, cfocus, fit, sw, sh, ttext,
                         os.path.join(outdir, f"{cid}_thumb.jpg"))
         print(f"[{cid}] thumbnail at {tt:.2f}s -> {tp}")
@@ -790,7 +836,7 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     # posting notes
     with open(os.path.join(outdir, f"{cid}.txt"), "w") as f:
         f.write(f"{clip.get('hook_text', '')}\n\n{clip.get('description', '')}\n")
-        f.write(f"#joebartolozzi #joebart #streamer #funny #shorts\n")
+        f.write(f"#joebartolozzi #joebart #streamer #funny #shorts {clip.get('tags', '')}".rstrip() + "\n")
         if music_name:
             f.write(f'\nMusic: "{music_name}" Kevin MacLeod (incompetech.com)\n'
                     f"Licensed under Creative Commons: By Attribution 4.0 License\n"
@@ -809,14 +855,15 @@ def main():
     a = ap.parse_args()
     plan = json.load(open(a.plan))
     words = None
-    wp = plan.get("words") or os.path.join(os.path.dirname(os.path.abspath(plan["video"])), "words.json")
+    wp = plan.get("words") or os.path.join(os.path.dirname(os.path.abspath(plan.get("video", "."))), "words.json")
     for cand in (wp, os.path.join(ROOT, wp)):
         if os.path.isfile(cand):
             words = json.load(open(cand)); print("snapping cuts to words from", cand); break
     for c in plan["clips"]:
         if a.only and c["id"] != a.only:
             continue
-        render_clip(c, c.get("video", plan["video"]), a.out, a.preview, a.whisper_model, words)
+        cw = json.load(open(os.path.join(ROOT, c["words"]))) if c.get("words") else words
+        render_clip(c, c.get("video", plan.get("video")), a.out, a.preview, a.whisper_model, cw)
 
 
 if __name__ == "__main__":

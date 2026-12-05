@@ -48,6 +48,8 @@ Subscribe pop-up: `"subscribe": false` to turn it off, or `{"t": <source sec>, "
   (face detection plus the overlay's straight borders) and kept out of the bottom panel.
 - `facecam`: only his camera, filling the screen.
 - `full`: the whole frame with blurred bars.
+- `track`: for IRL streams. A full-screen 9:16 crop that follows the biggest face, smoothed like a camera
+  operator. A segment can set `"view": "fit"` (show the whole frame, e.g. a roulette wheel) or `"focus_x": 0-1`.
 Set `"facecam": [x,y,w,h]` in the plan to override the detection.
 
 ## Credits
@@ -58,6 +60,16 @@ Set `"facecam": [x,y,w,h]` in the plan to override the detection.
 pip install -r requirements.txt     # also needs ffmpeg and node (for yt-dlp)
 ```
 Assets live in `assets/`: `sfx/`, `music/<mood>/`, `fonts/`, `models/yunet.onnx`.
+
+## Twitch VODs (easiest)
+Twitch links work straight from the cloud, so there's nothing to download yourself. Claude grabs the audio only (about 800 MB for 9 hours),
+scans it, then downloads just the video sections it needs:
+```
+yt-dlp -f Audio_Only -o work/vod/audio.mp4 <twitch link>
+python scan.py work/vod/audio.mp4 --name vod --whisper-model base.en
+yt-dlp -f 1080p60 --download-sections "*2:43:40-2:45:10" -o work/vod/v/clip.mp4 <twitch link>
+```
+Per-clip `"video"`, `"words"` and caption `"fix"` (e.g. `{"Bartlett": "Bart"}`) go in the plan. See `plans/vegas.json`.
 
 ## Getting a VOD
 YouTube blocks downloads from cloud servers, so the VOD is downloaded on your own computer.

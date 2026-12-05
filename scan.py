@@ -71,18 +71,25 @@ def words_from_json3(path):
     return words
 
 
-def words_from_whisper(audio, model="small.en"):
+def words_from_whisper(audio, model="small.en", chunk=600):
+    """Transcribe in 10-minute chunks so multi-hour VODs don't run out of memory."""
     from faster_whisper import WhisperModel
-    m = WhisperModel(model, device="cpu", compute_type="int8")
     import soundfile as sf
-    audio = sf.read(audio, dtype="float32")[0] if isinstance(audio, str) else audio
-    segs, _ = m.transcribe(audio, word_timestamps=True, vad_filter=True, beam_size=1)
+    m = WhisperModel(model, device="cpu", compute_type="int8")
+    if not isinstance(audio, str):
+        chunks = [(0.0, audio)]
+    else:
+        info = sf.info(audio)
+        sr, n = info.samplerate, info.frames
+        chunks = ((i / sr, sf.read(audio, dtype="float32", start=i, stop=min(n, i + chunk * sr))[0])
+                  for i in range(0, n, chunk * sr))
     words = []
-    for seg in segs:
-        for w in seg.words:
-            words.append({"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)})
-        print(f"\r transcribed {seg.end/60:.1f} min", end="", flush=True)
-    print()
+    for off, a in chunks:
+        segs, _ = m.transcribe(a, word_timestamps=True, vad_filter=True, beam_size=1)
+        for seg in segs:
+            for w in seg.words:
+                words.append({"w": w.word.strip(), "s": round(off + w.start, 3), "e": round(off + w.end, 3)})
+        print(f" transcribed {(off + len(a) / 16000) / 60:.0f} min, {len(words)} words", flush=True)
     return words
 
 
