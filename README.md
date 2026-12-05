@@ -48,7 +48,7 @@ Subscribe pop-up: `"subscribe": false` to turn it off, or `{"t": <source sec>, "
   (face detection plus the overlay's straight borders) and kept out of the bottom panel.
 - `facecam`: only his camera, filling the screen.
 - `full`: the whole frame with blurred bars.
-- `track`: for IRL streams. A full-screen 9:16 crop that follows the biggest face, smoothed like a camera
+- `track`: for IRL streams. Frames every visible face (zooms out for groups, never tighter than 3:4), smoothed like a camera
   operator. A segment can set `"view": "fit"` (show the whole frame, e.g. a roulette wheel) or `"focus_x": 0-1`.
 Set `"facecam": [x,y,w,h]` in the plan to override the detection.
 

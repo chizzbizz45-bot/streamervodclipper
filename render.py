@@ -444,6 +444,19 @@ def best_thumb_time(video, tl, fc, sw, sh, payoff_src):
     return best[1]
 
 
+def group_box(frame, sw, sh, minw, pad=0.9):
+    """(centre x, width) of a full-height window around every real face in the frame."""
+    faces = [f for f in detect_faces(frame) if f[2] > sw * 0.025]
+    if not faces:
+        return None
+    big = max(f[2] for f in faces)
+    faces = [f for f in faces if f[2] > big * 0.35]  # ignore tiny background faces
+    x0 = min(f[0] for f in faces) - pad * big
+    x1 = max(f[0] + f[2] for f in faces) + pad * big
+    w = min(sw, max(minw, x1 - x0))
+    return (x0 + x1) / 2, w
+
+
 def face_x(frame):
     """x centre of the most prominent face (size x confidence), or None."""
     faces = detect_faces(frame)
@@ -737,7 +750,7 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     fi = 0
     track_x, fixed_x = None, clip.get("focus_x")
     for s in tl:
-        track_x = tgt_x = None  # each cut re-centres on the new shot
+        gx = gw = tgt = None  # each cut re-frames the new shot
         nf = int(round((s["o1"] - s["o0"]) * FPS))
         frames = read_frames(video, s["start"], s["end"] - s["start"] + 0.2, speed, sw, sh)
         last = None
@@ -763,20 +776,24 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
             elif layout == "track" and s.get("view") == "fit":
                 frame = zoom(fit_blur(src, [0, 0, sw, sh], W, H), push)
             elif layout == "track":
-                # IRL: full-screen 9:16 crop that follows the biggest face, smoothed like a camera operator
+                # IRL "group" framing: a window that holds every visible face (never tighter than 3:4),
+                # smoothed like a camera operator; wider groups get blurred bars instead of being cut off
+                minw = min(sw, sh * clip.get("min_aspect", 0.75))
+                if k % 10 == 0 or gw is None:
+                    g = group_box(src, sw, sh, minw)
+                    if g is not None:
+                        tgt = g
+                        if gw is None:
+                            gx, gw = g
+                    elif gw is None:
+                        gx, gw = sw / 2, minw
+                if tgt is not None:
+                    gx += (tgt[0] - gx) * 0.06
+                    gw += (tgt[1] - gw) * (0.12 if tgt[1] > gw else 0.03)  # widen fast, tighten slowly
                 if s.get("focus_x") is not None:
-                    track_x = s["focus_x"] * sw
-                elif fixed_x is not None:
-                    track_x = fixed_x * sw
-                elif k % 10 == 0:
-                    target = face_x(src)
-                    if target is not None:
-                        track_x = target if track_x is None else track_x
-                        tgt_x = target
-                if fixed_x is None and tgt_x is not None:
-                    track_x += (tgt_x - track_x) * 0.07
-                cx = track_x if track_x is not None else sw / 2
-                frame = zoom(cover(src, [0, 0, sw, sh], W, H, (cx, sh / 2)), push)
+                    gx = s["focus_x"] * sw
+                x0 = min(max(0, gx - gw / 2), sw - gw)
+                frame = zoom(fit_blur(src, [x0, 0, gw, sh], W, H), push)
             else:
                 frame = zoom(fit_blur(src, content, W, H), push)
             z, ox, oy, flash = fx_at(t)
