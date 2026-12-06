@@ -28,7 +28,7 @@ Plan format (times are in SOURCE seconds; the renderer maps them to the sped-up 
 Automatic edits added to every clip (turn off with "auto": false):
   fahhh at 0:00 + zoom-in, camera flash + white flash at every cut, metallic riser ending on the payoff,
   bass impact + zoom punch + shake on the payoff, music ducked under his voice and dipped during the riser,
-  slow push-in on every shot, word-by-word captions, title box, progress bar.
+  slow push-in on every shot, word-by-word captions, title box (no progress bar: viewers shouldn't know when it ends).
 """
 import argparse, json, os, re, subprocess, hashlib, shutil
 import numpy as np
@@ -42,7 +42,7 @@ SPLIT_TOP = 780  # facecam panel height in split layout
 
 SFX = {"fahhh": "fahhh.mp3", "flash": "camera flash.mp3", "riser": "metallic riser.mp3",
        "right": "right.mp3", "wrong": "wrong.mp3", "vineboom": "vineboom.mp3", "bass": "bass impact.mp3", "pop": "pop.mp3"}
-SFX_GAIN = {"fahhh": 0.55, "flash": 0.5, "riser": 0.5, "right": 0.55, "wrong": 0.5,
+SFX_GAIN = {"fahhh": 0.55, "flash": 0.5, "riser": 0.5, "right": 0.55, "wrong": 0.25,
             "vineboom": 0.75, "bass": 0.8, "pop": 0.8}
 YELLOW, RED, WHITE = (255, 225, 0), (255, 60, 60), (255, 255, 255)
 SUB_RED = (255, 20, 20)
@@ -832,8 +832,6 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
                 si = sub_img if abs(k - 1) < 0.01 else cv2.resize(
                     sub_img, (max(2, int(sub_img.shape[1] * k)), max(2, int(sub_img.shape[0] * k))))
                 paste_rgba(frame, si, W / 2, H - 200)
-            # progress bar
-            cv2.rectangle(frame, (0, H - 14), (int(W * t / total), H), (0, 225, 255), -1)
             enc.stdin.write(frame.tobytes())
             fi += 1
     enc.stdin.close(); enc.wait()
