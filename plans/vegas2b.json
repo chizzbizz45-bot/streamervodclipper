@@ -1,0 +1,271 @@
+{
+  "clips": [
+    {
+      "id": "v2_manliest_men",
+      "video": "work/vegas2/v/lob1_1080.mp4",
+      "words": "work/vegas2/v/lob1_1080.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 42.9,
+          "end": 45.6,
+          "role": "hook"
+        },
+        {
+          "start": 14.0,
+          "end": 18.9,
+          "role": "main"
+        },
+        {
+          "start": 21.8,
+          "end": 25.6,
+          "role": "main"
+        },
+        {
+          "start": 36.7,
+          "end": 40.95,
+          "role": "main"
+        },
+        {
+          "start": 41.6,
+          "end": 49.3,
+          "role": "main"
+        }
+      ],
+      "payoff": 44.6,
+      "hook_text": "JOE CAN'T OPEN A CRAB CLAW",
+      "thumb_text": "THE MANLIEST MEN ALIVE",
+      "speed": 1.12,
+      "music": "sneaky",
+      "events": [
+        {
+          "t": 16.3,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 39.6,
+          "sfx": "wrong",
+          "fx": "shake"
+        }
+      ],
+      "emphasis": [
+        "dog",
+        "crab",
+        "inhales",
+        "hurts",
+        "manliest"
+      ],
+      "tags": "#vegas #jynxzi #lospollostv #funny",
+      "description": "Seafood boil in Vegas: Joe can't crack a crab claw.",
+      "fix": {
+        "Loast's": "LOS'S",
+        "Loast": "LOS"
+      },
+      "thumb": {
+        "t": 40.0,
+        "focus_x": 0.72
+      }
+    },
+    {
+      "id": "v2_still_alive",
+      "video": "work/vegas2/v/lob2_1080.mp4",
+      "words": "work/vegas2/v/lob2_1080.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 19.4,
+          "end": 21.2,
+          "role": "hook"
+        },
+        {
+          "start": 14.1,
+          "end": 17.1,
+          "role": "main"
+        },
+        {
+          "start": 19.4,
+          "end": 21.2,
+          "role": "main"
+        },
+        {
+          "start": 23.7,
+          "end": 34.3,
+          "role": "main"
+        },
+        {
+          "start": 39.3,
+          "end": 47.8,
+          "role": "main"
+        }
+      ],
+      "payoff": 20.9,
+      "hook_text": "\"IS THIS THING STILL ALIVE??\"",
+      "thumb_text": "IS IT STILL ALIVE??",
+      "speed": 1.12,
+      "music": "sneaky",
+      "events": [
+        {
+          "t": 20.9,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 47.4,
+          "sfx": "wrong",
+          "fx": "shake"
+        }
+      ],
+      "emphasis": [
+        "alive",
+        "lobster",
+        "tail",
+        "hot",
+        "pants"
+      ],
+      "tags": "#vegas #jynxzi #lospollostv #funny",
+      "description": "Vegas seafood boil: nobody knows how to eat a lobster tail.",
+      "fix": {
+        "bury": "BURNT",
+        "Rhonda": "RON"
+      },
+      "thumb": {
+        "t": 30.0
+      },
+      "caption_override": [
+        [
+          0.0,
+          1.6,
+          "IS THIS THING STILL ALIVE??"
+        ],
+        [
+          4.05,
+          5.9,
+          "IS THIS THING STILL ALIVE??"
+        ]
+      ]
+    },
+    {
+      "id": "v2_hot_tub",
+      "video": "work/vegas2/v/tub_1080.mp4",
+      "words": "work/vegas2/v/tub_1080.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 33.5,
+          "end": 36.1,
+          "role": "hook"
+        },
+        {
+          "start": 22.3,
+          "end": 35.0,
+          "role": "main"
+        },
+        {
+          "start": 73.2,
+          "end": 81.0,
+          "role": "main"
+        }
+      ],
+      "payoff": 34.3,
+      "hook_text": "HE NEEDED THE PERFECT CAMERA ANGLE",
+      "thumb_text": "AN EDIT FOR THE LADIES",
+      "speed": 1.15,
+      "music": "sneaky",
+      "events": [
+        {
+          "t": 34.3,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 80.5,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        }
+      ],
+      "emphasis": [
+        "tighty",
+        "typical",
+        "burning",
+        "ladies",
+        "low"
+      ],
+      "tags": "#vegas #jynxzi #lospollostv #funny",
+      "description": "Hot tub on the Vegas balcony: Joe needs the perfect angle.",
+      "fix": {
+        "tighty": "TIGHT",
+        "tighty?": "TIGHT?",
+        "tea.": "",
+        "typical": "TYPICAL"
+      },
+      "thumb": {
+        "t": 78.0
+      }
+    },
+    {
+      "id": "v2_no_eyebrows",
+      "video": "work/vegas2/v/brows_1080.mp4",
+      "words": "work/vegas2/v/brows_1080.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 10.9,
+          "end": 12.3,
+          "role": "hook"
+        },
+        {
+          "start": 7.2,
+          "end": 13.9,
+          "role": "main"
+        },
+        {
+          "start": 17.1,
+          "end": 27.0,
+          "role": "main"
+        },
+        {
+          "start": 31.3,
+          "end": 34.7,
+          "role": "main"
+        }
+      ],
+      "payoff": 22.9,
+      "hook_text": "JYNXZI SHAVED HIS EYEBROWS FOR FIFA",
+      "thumb_text": "\"I LOOKED LIKE A LAB EXPERIMENT\"",
+      "speed": 1.12,
+      "music": "sneaky",
+      "events": [
+        {
+          "t": 12.2,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 22.9,
+          "sfx": "vineboom",
+          "fx": "shake"
+        }
+      ],
+      "emphasis": [
+        "bald",
+        "eyebrows",
+        "experiment",
+        "emote",
+        "sperm",
+        "shave"
+      ],
+      "tags": "#vegas #jynxzi #lospollostv #funny",
+      "description": "Jynxzi on the month he had no eyebrows.",
+      "fix": {
+        "jinx": "JYNXZI",
+        "-y": "",
+        "-y,": "",
+        "Speeds": "SPEED'S"
+      },
+      "thumb": {
+        "t": 11.5
+      }
+    }
+  ]
+}

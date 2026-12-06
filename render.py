@@ -684,6 +684,18 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
             k = re.sub(r"[^\w'-]", "", w["w"]).upper()
             if k in fixes:
                 w["w"] = w["w"].replace(re.sub(r"[^\w'-]", "", w["w"]), fixes[k]) if fixes[k] else ""
+        # "caption_override": [[out_start, out_end, "TEXT"]] replaces whatever Whisper heard in that window
+        for a0, a1, text in clip.get("caption_override", []):
+            new = text.split()
+            idx = [i for i, w in enumerate(words) if a0 <= w["s"] < a1]
+            if idx:
+                s0, e1 = words[idx[0]]["s"], words[idx[-1]]["e"]
+            else:
+                s0, e1 = a0, a1
+            step = (e1 - s0) / len(new)
+            words = [w for i, w in enumerate(words) if i not in set(idx)]
+            words += [{"w": t, "s": s0 + i * step, "e": s0 + (i + 1) * step} for i, t in enumerate(new)]
+            words.sort(key=lambda w: w["s"])
         merged = []
         for w in words:
             if merged and re.match(r"^[,.]?\d", w["w"]) and w["w"][0] in ",." and merged[-1]["w"][-1:].isdigit():
