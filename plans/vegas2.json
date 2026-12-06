@@ -1,0 +1,379 @@
+{
+  "clips": [
+    {
+      "id": "v2_magic_genie",
+      "video": "work/vegas2/v/genie_1080.mp4",
+      "words": "work/vegas2/v/genie_1080.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 55.0,
+          "end": 58.9,
+          "role": "hook"
+        },
+        {
+          "start": 35.6,
+          "end": 37.4,
+          "role": "main"
+        },
+        {
+          "start": 43.0,
+          "end": 60.3,
+          "role": "main"
+        }
+      ],
+      "payoff": 46.6,
+      "hook_text": "HE CALLED IT BEFORE IT HIT",
+      "thumb_text": "JOE IS A MAGIC GENIE",
+      "speed": 1.12,
+      "music": "rage",
+      "events": [
+        {
+          "t": 48.2,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 57.4,
+          "sfx": "right",
+          "fx": "zoom"
+        }
+      ],
+      "emphasis": [
+        "9",
+        "number",
+        "genie",
+        "predicting"
+      ],
+      "tags": "#vegas #casino #roulette #jynxzi #lospollostv",
+      "description": "Joe calls the number on roulette and it hits.",
+      "fix": {
+        "bit": "BET",
+        "1": "OH MY",
+        "ONE": "OH MY"
+      },
+      "thumb": {
+        "t": 57.0
+      }
+    },
+    {
+      "id": "v2_ocean_back",
+      "video": "work/vegas2/v/ocean_1080.mp4",
+      "words": "work/vegas2/v/ocean_1080.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 41.6,
+          "end": 45.9,
+          "role": "hook"
+        },
+        {
+          "start": 33.0,
+          "end": 46.0,
+          "role": "main"
+        },
+        {
+          "start": 47.3,
+          "end": 49.2,
+          "role": "main"
+        },
+        {
+          "start": 51.7,
+          "end": 55.0,
+          "role": "main"
+        }
+      ],
+      "payoff": 36.3,
+      "hook_text": "JOE HITS IT AND THEY LOSE IT",
+      "thumb_text": "JOE HIT IT!!",
+      "speed": 1.15,
+      "music": "rage",
+      "events": [
+        {
+          "t": 40.9,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 52.0,
+          "sfx": "right",
+          "fx": "zoom"
+        }
+      ],
+      "emphasis": [
+        "joe",
+        "god",
+        "ocean's"
+      ],
+      "tags": "#vegas #casino #roulette #jynxzi #lospollostv",
+      "description": "Joe hits on roulette and the boys go crazy.",
+      "thumb": {
+        "t": 42.0
+      }
+    },
+    {
+      "id": "v2_bounced_out",
+      "video": "work/vegas2/v/bounce_1080.mp4",
+      "words": "work/vegas2/v/bounce_1080.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 36.5,
+          "end": 39.8,
+          "role": "hook"
+        },
+        {
+          "start": 27.0,
+          "end": 42.0,
+          "role": "main"
+        },
+        {
+          "start": 44.1,
+          "end": 45.2,
+          "role": "main"
+        },
+        {
+          "start": 47.5,
+          "end": 52.7,
+          "role": "main"
+        }
+      ],
+      "payoff": 36.6,
+      "hook_text": "$20K ON BLACK\u2026 THE BALL BOUNCED OUT",
+      "thumb_text": "THE BALL BOUNCED OUT",
+      "speed": 1.15,
+      "music": "rage",
+      "events": [
+        {
+          "t": 39.0,
+          "sfx": "vineboom",
+          "fx": "shake"
+        },
+        {
+          "t": 49.3,
+          "sfx": "right",
+          "fx": "zoom"
+        }
+      ],
+      "emphasis": [
+        "black",
+        "bounced",
+        "won",
+        "three"
+      ],
+      "tags": "#vegas #casino #roulette #jynxzi #lospollostv",
+      "description": "$20K on black and the roulette ball bounces out of the wheel.",
+      "thumb": {
+        "t": 39.5
+      }
+    },
+    {
+      "id": "v2_water_shots",
+      "video": "work/vegas2/v/water_1080.mp4",
+      "words": "work/vegas2/v/water_1080.words.json",
+      "layout": "track",
+      "tags": "#vegas #jynxzi #drunk #lospollostv",
+      "music": "sneaky",
+      "segments": [
+        {
+          "start": 22.9,
+          "end": 26.8,
+          "role": "hook"
+        },
+        {
+          "start": 18.5,
+          "end": 33.0,
+          "role": "main"
+        }
+      ],
+      "payoff": 26.3,
+      "hook_text": "THEY GAVE JYNXZI SHOTS OF WATER",
+      "thumb_text": "HE DIDN'T EVEN NOTICE",
+      "speed": 1.1,
+      "events": [
+        {
+          "t": 26.3,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 32.3,
+          "sfx": "right",
+          "fx": "zoom"
+        }
+      ],
+      "emphasis": [
+        "water",
+        "shots",
+        "alcohol",
+        "crazy"
+      ],
+      "description": "They swapped Jynxzi's shots for water and he had no idea.",
+      "fix": {
+        "loads.": "LOS.",
+        "air": ""
+      }
+    },
+    {
+      "id": "v2_driver_text",
+      "video": "work/vegas2/v/recap_1080.mp4",
+      "words": "work/vegas2/v/recap_1080.words.json",
+      "layout": "track",
+      "tags": "#vegas #jynxzi #drunk #lospollostv",
+      "music": "sneaky",
+      "segments": [
+        {
+          "start": 23.4,
+          "end": 27.0,
+          "role": "hook"
+        },
+        {
+          "start": 9.1,
+          "end": 15.0,
+          "role": "main"
+        },
+        {
+          "start": 22.0,
+          "end": 30.9,
+          "role": "main"
+        },
+        {
+          "start": 39.8,
+          "end": 41.7,
+          "role": "main"
+        },
+        {
+          "start": 93.0,
+          "end": 97.1,
+          "role": "main"
+        }
+      ],
+      "payoff": 25.1,
+      "hook_text": "THE DRIVER TEXTED: \"IS YOUR BOY OK?\"",
+      "thumb_text": "IS YOUR BOY OK??",
+      "speed": 1.15,
+      "events": [
+        {
+          "t": 25.1,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 41.2,
+          "sfx": "wrong",
+          "fx": "shake"
+        },
+        {
+          "t": 95.7,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        }
+      ],
+      "emphasis": [
+        "puking",
+        "cup",
+        "puked",
+        "water",
+        "empty"
+      ],
+      "description": "Jynxzi recaps the night he puked in a solo cup.",
+      "fix": {
+        "peak": "PUKE",
+        "boy.": "BOY",
+        "Okay,": "OKAY?",
+        "lot": "BOTTLE"
+      },
+      "thumb": {
+        "t": 24.5,
+        "focus_x": 0.7
+      }
+    },
+    {
+      "id": "v2_slot_250k",
+      "video": "work/vegas2/v/slot_1080.mp4",
+      "words": "work/vegas2/v/slot_1080.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 41.8,
+          "end": 44.8,
+          "role": "hook",
+          "box": [
+            0.12,
+            0.0,
+            0.62,
+            1.0
+          ]
+        },
+        {
+          "start": 29.0,
+          "end": 36.0,
+          "role": "main",
+          "box": [
+            0.12,
+            0.0,
+            0.62,
+            1.0
+          ]
+        },
+        {
+          "start": 41.8,
+          "end": 45.5,
+          "role": "main",
+          "box": [
+            0.12,
+            0.0,
+            0.62,
+            1.0
+          ]
+        },
+        {
+          "start": 82.0,
+          "end": 91.5,
+          "role": "main",
+          "box": [
+            0.12,
+            0.0,
+            0.62,
+            1.0
+          ]
+        }
+      ],
+      "payoff": 82.7,
+      "hook_text": "2 MORE COINS FOR $250,000",
+      "thumb_text": "2 COINS FROM $250K",
+      "speed": 1.15,
+      "music": "rage",
+      "events": [
+        {
+          "t": 44.6,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 89.5,
+          "sfx": "right",
+          "fx": "zoom"
+        }
+      ],
+      "emphasis": [
+        "250",
+        "250k",
+        "juicer",
+        "god"
+      ],
+      "tags": "#vegas #slots #casino #jynxzi #lospollostv",
+      "description": "Slot bonus in Vegas: two coins away from a $250K jackpot.",
+      "fix": {
+        "deaths.": "DECKS.",
+        "250k!": "$250K!",
+        "250.": "$250K.",
+        "250,": "$250K,"
+      },
+      "thumb": {
+        "t": 50.0,
+        "focus_x": 0.5
+      }
+    }
+  ]
+}
