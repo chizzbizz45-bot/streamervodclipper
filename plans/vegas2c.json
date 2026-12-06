@@ -1,0 +1,125 @@
+{
+  "clips": [
+    {
+      "id": "v2_not_hot",
+      "video": "work/vegas2/v/ron_1080.mp4",
+      "words": "work/vegas2/v/ron_1080.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 29.6,
+          "end": 33.5,
+          "role": "hook"
+        },
+        {
+          "start": 24.4,
+          "end": 33.95,
+          "role": "main"
+        },
+        {
+          "start": 39.7,
+          "end": 41.7,
+          "role": "main"
+        },
+        {
+          "start": 44.3,
+          "end": 48.6,
+          "role": "main"
+        }
+      ],
+      "payoff": 33.4,
+      "hook_text": "RON COULD NEVER PULL MARLON",
+      "thumb_text": "\"BECAUSE YOU'RE NOT HOT?\"",
+      "speed": 1.12,
+      "music": "sneaky",
+      "events": [
+        {
+          "t": 33.4,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 41.4,
+          "sfx": "wrong",
+          "fx": "shake"
+        }
+      ],
+      "emphasis": [
+        "hot",
+        "pull",
+        "chud",
+        "hypergamy"
+      ],
+      "tags": "#vegas #jynxzi #lospollostv #funny",
+      "description": "Ron explains why he could never pull Marlon.",
+      "fix": {
+        "Marlin": "MARLON",
+        "Marlin.": "MARLON.",
+        "Six": "10S",
+        "-E": ""
+      },
+      "thumb": {
+        "t": 45.0,
+        "focus_x": 0.3
+      }
+    },
+    {
+      "id": "v2_komodo",
+      "video": "work/vegas2/v/komodo_1080.mp4",
+      "words": "work/vegas2/v/komodo_1080.words.json",
+      "layout": "track",
+      "segments": [
+        {
+          "start": 31.8,
+          "end": 35.6,
+          "role": "hook"
+        },
+        {
+          "start": 24.4,
+          "end": 35.6,
+          "role": "main"
+        },
+        {
+          "start": 41.2,
+          "end": 44.6,
+          "role": "main"
+        }
+      ],
+      "payoff": 32.2,
+      "hook_text": "LOS IS BANNED FROM OWNING THIS",
+      "thumb_text": "BANNED FROM KOMODO DRAGONS",
+      "speed": 1.12,
+      "music": "sneaky",
+      "events": [
+        {
+          "t": 28.6,
+          "sfx": "vineboom",
+          "fx": "zoom"
+        },
+        {
+          "t": 32.2,
+          "sfx": "vineboom",
+          "fx": "shake"
+        }
+      ],
+      "emphasis": [
+        "komodo",
+        "dragon",
+        "legally",
+        "banned",
+        "lizard"
+      ],
+      "tags": "#vegas #jynxzi #lospollostv #funny",
+      "description": "Los is legally banned from owning a Komodo dragon.",
+      "fix": {
+        "bad.": "BANNED.",
+        "band": "BANNED",
+        "can.": "CAN'T."
+      },
+      "thumb": {
+        "t": 27.0,
+        "focus_x": 0.35
+      }
+    }
+  ]
+}

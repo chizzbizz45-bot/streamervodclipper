@@ -572,6 +572,56 @@ def snap_to_words(start, end, words, search=1.0, max_lead=0.25, max_tail=0.35):
     return round(start, 3), round(end, 3)
 
 
+def _quiet_level(video):
+    """10 ms RMS envelope of the source audio, so a 'pause' must also be quiet (catches crosstalk Whisper missed)."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         capture_output=True).stdout
+    a = np.frombuffer(raw, np.float32)
+    n = len(a) // 160
+    return np.sqrt((a[:n * 160].reshape(n, 160) ** 2).mean(1) + 1e-12)
+
+
+def snap_to_pauses(start, end, words, env=None, back=2.5, fwd=1.5, min_gap=0.28, lead=0.12, tail=0.25):
+    """Put each cut in a real pause: a gap between words of >= min_gap that is also quiet in the audio,
+    preferring sentence ends. Start cuts land just before someone begins talking, end cuts just after
+    they finish, so no cut chops a person mid-sentence."""
+    if not words:
+        return start, end
+    ws = sorted(words, key=lambda w: w["s"])
+    quiet_thr = np.percentile(env, 35) if env is not None and len(env) else None
+
+    def quiet(a, b):
+        if quiet_thr is None or b - a < 0.05:
+            return True
+        seg = env[int(a * 100):max(int(a * 100) + 1, int(b * 100))]
+        return len(seg) == 0 or np.median(seg) <= quiet_thr * 1.6
+
+    # pauses: (pause_start, pause_end, ends_sentence)
+    pauses = [(-1e9, ws[0]["s"], True)]
+    for p, n in zip(ws, ws[1:]):
+        if n["s"] - p["e"] >= min_gap and quiet(p["e"] + 0.05, n["s"] - 0.05):
+            pauses.append((p["e"], n["s"], p["w"].rstrip()[-1:] in ".?!"))
+    pauses.append((ws[-1]["e"], 1e9, True))
+
+    def pick(t, key, lo, hi):
+        best = None
+        for p in pauses:
+            x = key(p)
+            if lo <= x - t <= hi:
+                score = abs(x - t) - (0.6 if p[2] else 0) - min(p[1] - p[0], 1.0) * 0.5
+                if best is None or score < best[0]:
+                    best = (score, p)
+        return best[1] if best else None
+
+    p = pick(start, lambda p: p[1], -back, fwd)  # next speech begins at p[1]
+    if p:
+        start = max(0.0, p[1] - min(lead, (p[1] - p[0]) / 2))
+    p = pick(end, lambda p: p[0], -fwd, back)  # speech ended at p[0]
+    if p:
+        end = p[0] + min(tail, (p[1] - p[0]) / 2)
+    return round(start, 3), round(end, 3)
+
+
 # ---------------------------------------------------------------- main render
 def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", words=None):
     cid = clip["id"]
@@ -582,7 +632,12 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     speed = clip.get("speed", 1.12)
     segs = clip["segments"]
     if words and clip.get("snap", True):
-        segs = [dict(s, start=a, end=b) for s in segs for a, b in [snap_to_words(s["start"], s["end"], words)]]
+        env = _quiet_level(video)
+        segs = [dict(s, start=a, end=b) for s in segs
+                for a, b in [snap_to_pauses(s["start"], s["end"], words, env) if s.get("snap", True)
+                             else (s["start"], s["end"])]]
+        for s in segs:
+            print(f"[{cid}] cut {s['role']:4} {s['start']:.2f}-{s['end']:.2f}")
     auto = clip.get("auto", True)
 
     # timeline
