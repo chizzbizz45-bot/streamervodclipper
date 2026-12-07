@@ -51,7 +51,7 @@ The format, studied from 4 viral Joe Bart ranking Shorts (breakdown in `referenc
 - `"teaser": 2.0` opens on ~2 s of the #1 moment with the whole list showing, then starts the countdown
   (the teaser's end snaps into a pause as well)
 - `"layout": "below"` puts the list in the black area under a shorter video instead of over it
-- raw moments with hard cuts and original audio, no music, no zooms (captions optional, off by default)
+- raw moments with hard cuts and original audio plus faint ducked music, no zooms (captions optional, off by default)
 - SFX: a pop as each label lands (`"reveal_sfx"`, `"reveal_vol"`; `"top_sfx": "bass"` for the #1 reveal) and a hit
   on each punchline: per item `"sfx": [[source_sec, "vineboom"], [source_sec, "fahhh", 0.45]]`
 - every cut snaps to a pause; the cover is the #1 moment with the whole list filled in
@@ -67,8 +67,8 @@ The format, studied from 4 viral Joe Bart ranking Shorts (breakdown in `referenc
 ```
 Optional per item: `"box": [x,y,w,h]` (fixed crop), `"note": "Joe gets pranked"` (small italic line). Plan: `"captions": true`,
 `"speed"`, `"thumb": {"rank": 1, "t": 3.0}`. Aim for 5 moments of 5-12 s each (30-55 s total). See `plans/rank_test3.json`.
-Music is off by default (the reference Shorts have none). `"music": "funny"` adds faint music (`"music_vol"`, default 0.08),
-ducked ~75% under speech; the credit goes in `out/<id>.txt`. A/B test pair: `plans/rank_test3.json` vs `plans/rank_test_music.json`.
+Faint music is on by default (`"music": "funny"`, `"music_vol"` 0.08), ducked ~75% under speech; the credit goes in
+`out/<id>.txt` (put it in the description). `"music": "none"` turns it off.
 
 ## Thumbnails
 Every clip also gets `out/<clip>_thumb.jpg` (1080x1920). It's picked automatically: frames every 0.2 s are scored by

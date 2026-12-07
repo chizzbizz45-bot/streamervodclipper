@@ -10,7 +10,7 @@ The format (studied from 4 viral Joe Bart ranking Shorts, see references/joe_ran
   * clips usually play as a countdown, #N first and #1 last (play order = list order, so any order works)
   * as each clip starts its label pops into its slot (short phrase + emoji) and stays
   * optional teaser: open on ~2 s of the #1 moment with the whole list filled, then start the countdown
-  * raw moments, hard cuts, original audio, no music, no zooms, no captions by default
+  * raw moments, hard cuts, original audio + faint ducked music, no zooms, no captions by default
   * SFX (the user wants them): a pop as each label lands, plus a hit on each punchline (item "sfx")
   * every cut lands in a pause (render.snap_to_pauses), so nobody is cut off mid-sentence
 
@@ -35,7 +35,7 @@ Plan:
   "reveal_sfx": "pop",                     # sound as each label pops in (null = none); "reveal_vol": 0.45
   "top_sfx": "bass",                       # optional: different sound for the #1 reveal
   # per item: "sfx": [[source_sec, "vineboom"], [source_sec, "fahhh", 0.4]]  -> punchline hits
-  "music": "none",                         # default none (like the references); or a folder in assets/music, e.g. "funny"
+  "music": "funny",                        # default: faint music (user preference); a folder in assets/music, a file, or "none"
   "music_vol": 0.08,                       # faint; ducked ~75% under speech
   "captions": false,                       # optional word captions at the bottom of the panel
   "speed": 1.0,
@@ -282,7 +282,7 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
     voice *= 0.7 / max(np.abs(voice).max(), 1e-4)   # same level SFX gains were tuned for in render.py
     mix = voice + fx
     # optional faint music, ducked hard whenever someone talks
-    music, music_name = r.pick_music(plan.get("music", "none"), cid, total)
+    music, music_name = r.pick_music(plan.get("music", "funny"), cid, total)
     if music is not None:
         env = r.envelope(voice)
         thr = np.percentile(env, 70) + 1e-4
