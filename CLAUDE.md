@@ -7,6 +7,7 @@
   and `references/joe_ranking_shorts.md`. Pick moments that work with NO context: one loud line or a visual (a yell,
   a jump scare, a fail), 5-12 s each, labels written like a meme caption ("Use Your Brain", "They're in the walls").
   Unlike the reference Shorts, the user wants SFX: pop on each label + one punchline hit per moment (vary them).
+  Music in compilations: off by default; an A/B test (no music vs faint music) is pending, so ask the user for the result.
 
 ## Standing preferences (apply to everything new; never redo already-delivered clips unless asked)
 - "From now on" means future clips only; don't re-render past ones.

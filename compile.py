@@ -35,6 +35,8 @@ Plan:
   "reveal_sfx": "pop",                     # sound as each label pops in (null = none); "reveal_vol": 0.45
   "top_sfx": "bass",                       # optional: different sound for the #1 reveal
   # per item: "sfx": [[source_sec, "vineboom"], [source_sec, "fahhh", 0.4]]  -> punchline hits
+  "music": "none",                         # default none (like the references); or a folder in assets/music, e.g. "funny"
+  "music_vol": 0.08,                       # faint; ducked ~75% under speech
   "captions": false,                       # optional word captions at the bottom of the panel
   "speed": 1.0,
   "thumb": {"rank": 1, "t": 3.0}           # optional: cover frame = item with that rank, t seconds in
@@ -254,7 +256,8 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
     total = t
 
     # audio: original audio of each moment, 40 ms fades at the joins so cuts don't click
-    mix = np.zeros((int(total * SR) + SR, 2), np.float32)
+    mix = np.zeros((int(total * SR) + SR, 2), np.float32)   # voice (original audio)
+    fx = np.zeros_like(mix)                                  # sound effects
     fade = int(0.04 * SR)
     for it in items:
         a = r.read_audio(P(it["video"]), it["start"], it["end"] - it["start"], speed)
@@ -268,13 +271,25 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
         rs = plan.get("reveal_sfx", "pop")
         if rs:
             name = plan.get("top_sfx", rs) if it["rank"] == min(all_ranks) else rs
-            r.add(mix, r.sfx(name), it["o0"], plan.get("reveal_vol", 0.45))
+            r.add(fx, r.sfx(name), it["o0"], plan.get("reveal_vol", 0.45))
         for e in it.get("sfx", []):
             t, name = e[0], e[1]
             if it["start"] <= t < it["end"]:
                 vol = e[2] if len(e) > 2 else r.SFX_GAIN.get(name, 0.6)
-                r.add(mix, r.sfx(name), it["o0"] + (t - it["start"]) / speed, vol)
-    mix = mix[:int(total * SR)]
+                r.add(fx, r.sfx(name), it["o0"] + (t - it["start"]) / speed, vol)
+    n = int(total * SR)
+    voice, fx = mix[:n], fx[:n]
+    voice *= 0.7 / max(np.abs(voice).max(), 1e-4)   # same level SFX gains were tuned for in render.py
+    mix = voice + fx
+    # optional faint music, ducked hard whenever someone talks
+    music, music_name = r.pick_music(plan.get("music", "none"), cid, total)
+    if music is not None:
+        env = r.envelope(voice)
+        thr = np.percentile(env, 70) + 1e-4
+        g = plan.get("music_vol", 0.08) * (1 - 0.75 * np.clip(env / thr, 0, 1))
+        fi = int(0.3 * SR); g[:fi] *= np.linspace(0, 1, fi)
+        fo = int(0.8 * SR); g[-fo:] *= np.linspace(1, 0, fo)
+        mix += music[:n] * g[:, None]
     mix_path = os.path.join(outdir, f".{cid}.f32")
     mix.astype(np.float32).tofile(mix_path)
 
@@ -366,6 +381,10 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
         for it in sorted(real, key=lambda i: i["rank"]):
             f.write(f"{it['rank']}. {it['label']} {it.get('emoji', '')}\n")
         f.write("\n#joebartolozzi #joebart #streamer #funny #shorts " + plan.get("tags", "") + "\n")
+        if music_name:
+            f.write(f'\nMusic: "{music_name}" Kevin MacLeod (incompetech.com)\n'
+                    "Licensed under Creative Commons: By Attribution 4.0 License\n"
+                    "http://creativecommons.org/licenses/by/4.0/\n")
     print(f"[{cid}] done -> {os.path.join(outdir, cid + '.mp4')} ({total:.1f}s)")
 
 

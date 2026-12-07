@@ -67,6 +67,8 @@ The format, studied from 4 viral Joe Bart ranking Shorts (breakdown in `referenc
 ```
 Optional per item: `"box": [x,y,w,h]` (fixed crop), `"note": "Joe gets pranked"` (small italic line). Plan: `"captions": true`,
 `"speed"`, `"thumb": {"rank": 1, "t": 3.0}`. Aim for 5 moments of 5-12 s each (30-55 s total). See `plans/rank_test3.json`.
+Music is off by default (the reference Shorts have none). `"music": "funny"` adds faint music (`"music_vol"`, default 0.08),
+ducked ~75% under speech; the credit goes in `out/<id>.txt`. A/B test pair: `plans/rank_test3.json` vs `plans/rank_test_music.json`.
 
 ## Thumbnails
 Every clip also gets `out/<clip>_thumb.jpg` (1080x1920). It's picked automatically: frames every 0.2 s are scored by
