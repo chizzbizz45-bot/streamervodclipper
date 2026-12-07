@@ -31,9 +31,34 @@ Use `--preview` for a fast low-quality test render. Use `--only <id>` to re-rend
 
 - Played 1.12x by default; pitch stays natural.
 - Word-by-word captions: the active word is yellow and emphasized words are red and bigger. Captions pop in.
-- Title box during the hook, slow push-in on every shot, and a progress bar.
+- Title box during the hook and a slow push-in on every shot. No progress bar: viewers shouldn't know when it ends.
+- Every cut, including the last one, lands in a real pause (a quiet gap between sentences), so nobody is cut off mid-sentence.
+- `"caption_override": [[out_start, out_end, "TEXT"]]` fixes a line Whisper misheard.
 - Royalty-free music (Kevin MacLeod, CC-BY) picked by mood (`funny`, `rage`, `sneaky`, `awkward`),
   ducked under his voice, and loudness-normalized to -14 LUFS.
+
+## Compilations: "Ranking the funniest Joe Bart moments"
+Ask for a **compilation** and you get this format; ask for **clips** and you get the single-clip style above.
+`python compile.py plans/<name>.json` writes `out/<id>.mp4`, `out/<id>_thumb.jpg` and `out/<id>.txt`.
+
+The format, copied from viral Joe Bart ranking Shorts:
+- black 9:16 canvas, big two-line title fixed at the top (`"title"`), the name in yellow (`"highlight"`)
+- each moment fills a large panel under the title, framed on everyone who's talking
+- a list 1..N on the left over the video starts empty; it counts down, #N first and #1 (the best) last
+- when a moment starts, its label pops into its slot (2-3 words + emoji) and stays there
+- raw moments with hard cuts and original audio only: no music, no SFX, no zooms (captions optional, off by default)
+- every cut snaps to a pause; the cover is the #1 moment with the whole list filled in
+
+```json
+{"id": "rank_vegas2", "title": "Ranking the funniest Joe Bart moments", "highlight": ["JOE", "BART"],
+ "items": [
+   {"rank": 5, "video": "work/vegas2/v/komodo_1080.mp4", "words": "work/vegas2/v/komodo_1080.words.json",
+    "start": 24.4, "end": 35.6, "label": "komodo dragon", "emoji": "🦎"},
+   ...
+   {"rank": 1, "video": "...", "start": 7.2, "end": 13.9, "label": "lab experiment", "emoji": "😭"}]}
+```
+Optional per item: `"box": [x,y,w,h]` (fixed crop), `"note": "Joe gets pranked"` (small line). Plan: `"captions": true`,
+`"speed"`, `"thumb": {"rank": 1, "t": 3.0}`. Aim for 5 moments of ~5-10 s each (30-50 s total). See `plans/rank_test.json`.
 
 ## Thumbnails
 Every clip also gets `out/<clip>_thumb.jpg` (1080x1920). It's picked automatically: frames every 0.2 s are scored by

@@ -1,0 +1,24 @@
+# Notes for Claude: how this user wants clips made
+
+## Two modes
+- **"make clips"** → single clips with `render.py` (hook → rise → payoff, captions, SFX, music, subscribe pop-up).
+- **"make a compilation (clip)"** → ranking Short with `compile.py` ("Ranking the funniest Joe Bart moments":
+  title on top, list 1..N fills in as a countdown, #1 last, label + emoji per moment, raw audio, hard cuts). See README.
+
+## Standing preferences (apply to everything new; never redo already-delivered clips unless asked)
+- "From now on" means future clips only; don't re-render past ones.
+- No progress bar.
+- Keep the `wrong` buzzer quiet and at most one per clip.
+- Every cut and the ending must land in a pause: nobody mid-sentence (snap_to_pauses does this; check the printed cuts).
+- If several people are in focus/talking, keep them all in frame (track layout / group framing).
+- Clips 12-20 s, start right on the action, payoff early. Visual-first moments beat story/talking moments
+  (stats: puke-in-cup clip 60% stayed / 89% viewed; hamster story clip 37% stayed).
+- Put Joe on the thumbnail when he's in the moment. Joe Bartolozzi = blond, gold chain (on IRL streams often grey tee
+  or shirtless). Jynxzi = short blond hair, white tux / striped shirt in the Vegas streams.
+- Quality over quantity: offer any clip that has a real chance.
+- User liked: quick roast/story with a sharp punchline (e.g. Jynxzi "I looked like a lab experiment").
+  Didn't like: generic roulette wins, slot bonus, hot tub, lobster.
+
+## Sources
+- Twitch VODs download fine from the cloud (audio first → scan.py → 1080p sections). YouTube is bot-blocked from the
+  cloud: ask the user to upload the file; don't try to work around it.

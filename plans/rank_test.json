@@ -1,0 +1,60 @@
+{
+  "id": "rank_vegas2_test",
+  "title": "Ranking the funniest Joe Bart moments",
+  "highlight": [
+    "JOE",
+    "BART"
+  ],
+  "items": [
+    {
+      "rank": 5,
+      "video": "work/vegas2/v/komodo_1080.mp4",
+      "words": "work/vegas2/v/komodo_1080.words.json",
+      "start": 24.4,
+      "end": 35.6,
+      "label": "komodo dragon",
+      "emoji": "🦎"
+    },
+    {
+      "rank": 4,
+      "video": "work/vegas2/v/bounce_1080.mp4",
+      "words": "work/vegas2/v/bounce_1080.words.json",
+      "start": 30.2,
+      "end": 41.8,
+      "label": "it bounced out",
+      "emoji": "💀"
+    },
+    {
+      "rank": 3,
+      "video": "work/vegas2/v/ron_1080.mp4",
+      "words": "work/vegas2/v/ron_1080.words.json",
+      "start": 27.4,
+      "end": 34.0,
+      "label": "not hot",
+      "emoji": "😭"
+    },
+    {
+      "rank": 2,
+      "video": "work/vegas2/v/genie_1080.mp4",
+      "words": "work/vegas2/v/genie_1080.words.json",
+      "start": 48.8,
+      "end": 60.3,
+      "label": "magic genie",
+      "emoji": "🧞"
+    },
+    {
+      "rank": 1,
+      "video": "work/vegas2/v/brows_1080.mp4",
+      "words": "work/vegas2/v/brows_1080.words.json",
+      "start": 7.2,
+      "end": 13.9,
+      "label": "lab experiment",
+      "emoji": "😭"
+    }
+  ],
+  "thumb": {
+    "rank": 1,
+    "t": 4.0
+  },
+  "tags": "#vegas #jynxzi #ranking"
+}
