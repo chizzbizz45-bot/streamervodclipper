@@ -3,7 +3,9 @@
 ## Two modes
 - **"make clips"** → single clips with `render.py` (hook → rise → payoff, captions, SFX, music, subscribe pop-up).
 - **"make a compilation (clip)"** → ranking Short with `compile.py` ("Ranking the funniest Joe Bart moments":
-  title on top, list 1..N fills in as a countdown, #1 last, label + emoji per moment, raw audio, hard cuts). See README.
+  title on top, list 1..N fills in as a countdown, #1 last, label + emoji per moment, raw audio, hard cuts). See README
+  and `references/joe_ranking_shorts.md`. Pick moments that work with NO context: one loud line or a visual (a yell,
+  a jump scare, a fail), 5-12 s each, labels written like a meme caption ("Use Your Brain", "They're in the walls").
 
 ## Standing preferences (apply to everything new; never redo already-delivered clips unless asked)
 - "From now on" means future clips only; don't re-render past ones.

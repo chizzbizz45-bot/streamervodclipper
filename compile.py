@@ -2,12 +2,14 @@
 
 Use this when asked for a COMPILATION. For single clips use render.py as before.
 
-The format (studied from viral Joe Bart ranking Shorts):
-  * black 9:16 canvas, big two-line title fixed at the top, the streamer's name in colour
-  * the clip fills a large panel under the title, framed on whoever is talking (everyone in frame)
+The format (studied from 4 viral Joe Bart ranking Shorts, see references/joe_ranking_shorts.md):
+  * black 9:16 canvas; bold two-line title in the top band (y ~230-330), streamer's name in colour (blue by default)
+  * the clip fills a ~4:5 panel (y 300-1650), framed tight on whoever is talking (everyone in frame)
+  * black band under the panel (watermark space)
   * a ranking list 1..N sits on the left over the video; it starts empty
-  * clips play as a countdown, #N first and #1 (the best) last
-  * as each clip starts its label pops into its slot (2-3 words + emoji) and stays
+  * clips usually play as a countdown, #N first and #1 last (play order = list order, so any order works)
+  * as each clip starts its label pops into its slot (short phrase + emoji) and stays
+  * optional teaser: open on ~2 s of the #1 moment with the whole list filled, then start the countdown
   * raw moments, hard cuts, original audio only: no music, no SFX, no zooms, no captions by default
   * every cut lands in a pause (render.snap_to_pauses), so nobody is cut off mid-sentence
 
@@ -18,6 +20,10 @@ Plan:
   "id": "rank_vegas2",
   "title": "Ranking the funniest Joe Bart moments",
   "highlight": ["JOE", "BART"],            # title words drawn in colour
+  "highlight_color": "blue",               # blue (default) | yellow | red | "#RRGGBB"
+  "title_font": "montserrat",              # montserrat (default, like the references) | anton
+  "layout": "overlay",                     # overlay (list over the video, default) | below (list in a panel under it)
+  "teaser": 2.0,                           # optional: open on this many seconds of the #1 moment, list full
   "items": [                               # play order = list order; give #N first, #1 last
     {"rank": 5, "video": "work/x/v/a_1080.mp4", "words": "work/x/v/a_1080.words.json",
      "start": 12.0, "end": 19.5, "label": "lab experiment", "emoji": "😭",
@@ -42,11 +48,16 @@ sys.argv = _argv
 
 W, H, FPS, SR = r.W, r.H, r.FPS, r.SR
 ROOT = r.ROOT
-TITLE_H = 340            # black title band
-PANEL_Y, PANEL_H = TITLE_H, 1440
-LIST_X, LIST_Y0, LIST_DY = 34, PANEL_Y + 70, 128
+TITLE_H = 300            # black title band (title sits low in it, like the references)
+PANEL_Y, PANEL_H = TITLE_H, 1350   # ~4:5 video panel, black band below it
+LAYOUTS = {
+    # list over the left of the video
+    "overlay": dict(panel_h=1350, list_x=30, list_y0=PANEL_Y + 60, list_dy=96, num=62, label=42),
+    # shorter video, list in the black area under it
+    "below": dict(panel_h=1000, list_x=60, list_y0=PANEL_Y + 1000 + 70, list_dy=92, num=62, label=46),
+}
 GOLD, SILVER, BRONZE = (255, 200, 40), (220, 225, 235), (230, 150, 80)
-HILITE = (255, 225, 0)
+COLORS = {"blue": (45, 156, 255), "yellow": (255, 225, 0), "red": (255, 45, 45)}
 EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
 
 
@@ -55,8 +66,19 @@ def anton(size):
     return ImageFont.truetype(r.A("fonts", "Anton.ttf"), size)
 
 
-def title_img(text, highlight):
-    """Two centred lines, white Anton with highlight words in yellow, thick outline."""
+def hex_color(c):
+    if isinstance(c, (list, tuple)):
+        return tuple(c)
+    if c in COLORS:
+        return COLORS[c]
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def title_img(text, highlight, color="blue", face="montserrat"):
+    """One or two centred lines, white bold sans with the highlight words in colour."""
+    hilite = hex_color(color)
+    mk = (lambda sz: r.font(sz, "ExtraBold")) if face == "montserrat" else anton
     words = text.upper().split()
     hl = {h.upper() for h in highlight}
     # keep runs of highlight words ("JOE BART") together as one token
@@ -66,8 +88,8 @@ def title_img(text, highlight):
             toks[-1] += " " + w
         else:
             toks.append(w)
-    for size in range(92, 50, -4):
-        f = anton(size)
+    for size in range(84, 44, -4):
+        f = mk(size)
         # balanced two-line split if it doesn't fit on one line
         if f.getlength(" ".join(toks)) <= W - 120 or len(toks) == 1:
             lines = [toks]
@@ -80,13 +102,13 @@ def title_img(text, highlight):
     img = Image.new("RGBA", (W, TITLE_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     lh = int(size * 1.17)
-    y0 = TITLE_H / 2 - lh * (len(lines) - 1) / 2 + 20
+    y0 = TITLE_H - 60 - lh * (len(lines) - 1)
     for i, ln in enumerate(lines):
         total = f.getlength(" ".join(ln))
         x = (W - total) / 2
         for w in ln:
-            col = HILITE if w.strip("!?.,'\"").upper() in hl else (255, 255, 255)
-            d.text((x, y0 + i * lh), w, font=f, fill=col, anchor="lm", stroke_width=7, stroke_fill=(0, 0, 0))
+            col = hilite if w.strip("!?.,'\"").upper() in hl else (255, 255, 255)
+            d.text((x, y0 + i * lh), w, font=f, fill=col, anchor="lm", stroke_width=3, stroke_fill=(0, 0, 0))
             x += f.getlength(w + " ")
     return np.array(img)
 
@@ -112,16 +134,17 @@ def rank_color(n):
     return {1: GOLD, 2: SILVER, 3: BRONZE}.get(n, (255, 255, 255))
 
 
-def list_layer(items, n_ranks, shown, pop):
+def list_layer(items, n_ranks, shown, pop, lay=LAYOUTS["overlay"]):
     """RGBA overlay with numbers 1..N and the labels revealed so far.
     shown: set of ranks whose label is visible; pop: (rank, 0..1) for the label being revealed."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    fn = anton(84)
+    fn = r.font(lay["num"], "Black")
     by_rank = {it["rank"]: it for it in items}
+    LIST_X, LIST_Y0, LIST_DY = lay["list_x"], lay["list_y0"], lay["list_dy"]
     for n in range(1, n_ranks + 1):
         y = LIST_Y0 + (n - 1) * LIST_DY
-        d.text((LIST_X, y), f"{n}.", font=fn, fill=rank_color(n), anchor="lm", stroke_width=6, stroke_fill=(0, 0, 0))
+        d.text((LIST_X, y), f"{n}.", font=fn, fill=rank_color(n), anchor="lm", stroke_width=5, stroke_fill=(0, 0, 0))
         if n not in shown or n not in by_rank:
             continue
         it = by_rank[n]
@@ -129,24 +152,28 @@ def list_layer(items, n_ranks, shown, pop):
         if pop and pop[0] == n:
             t = pop[1]  # quick overshoot pop: 0 -> 1.15 -> 1
             k = 1.15 * min(1, t / 0.6) if t < 0.6 else 1.15 - 0.15 * (t - 0.6) / 0.4
-        size = max(8, int(56 * k))
-        fl = r.font(size, "Black")
+        size = max(8, int(lay["label"] * k))
+        fl = r.font(size, "ExtraBold")
         label = it["label"]
-        x = LIST_X + 92
-        d.text((x, y + 4), label, font=fl, fill=(255, 255, 255), anchor="lm",
-               stroke_width=max(2, int(6 * k)), stroke_fill=(0, 0, 0))
-        e = emoji_img(it.get("emoji", ""), int(60 * k))
+        x = LIST_X + int(lay["num"] * 1.15)
+        d.text((x, y + 3), label, font=fl, fill=(255, 255, 255), anchor="lm",
+               stroke_width=max(2, int(5 * k)), stroke_fill=(0, 0, 0))
+        e = emoji_img(it.get("emoji", ""), int(lay["label"] * 1.1 * k))
         if e is not None:
-            ex = int(x + fl.getlength(label) + 14)
-            img.alpha_composite(e, (ex, int(y + 4 - e.height / 2)))
+            ex = int(x + fl.getlength(label) + 12)
+            img.alpha_composite(e, (ex, int(y + 3 - e.height / 2)))
     return np.array(img)
 
 
 def note_img(text):
-    f = ImageFont.truetype(r.A("fonts", "Montserrat.ttf"), 52)
+    """Small italic serif subtitle (e.g. "Joe gets pranked"), like the references."""
+    try:
+        f = ImageFont.truetype(r.A("fonts", "SerifItalic.ttf"), 50)
+    except OSError:
+        f = r.font(48, "Bold")
     img = Image.new("RGBA", (W, 110), (0, 0, 0, 0))
     ImageDraw.Draw(img).text((W / 2, 55), text, font=f, fill=(255, 255, 255), anchor="mm",
-                             stroke_width=4, stroke_fill=(0, 0, 0))
+                             stroke_width=3, stroke_fill=(0, 0, 0))
     return np.array(img)
 
 
@@ -154,16 +181,16 @@ def note_img(text):
 class Framer:
     """Same group framing as render.py's track layout: keep everyone talking in frame, move smoothly."""
 
-    def __init__(self, sw, sh, box=None):
-        self.sw, self.sh, self.box = sw, sh, box
-        self.minw = min(sw, sh * W / PANEL_H)
+    def __init__(self, sw, sh, box=None, ph=PANEL_H):
+        self.sw, self.sh, self.box, self.ph = sw, sh, box, ph
+        self.minw = min(sw, sh * W / ph)
         self.gx = self.gw = self.tgt = None
 
     def __call__(self, src, k):
         sw, sh = self.sw, self.sh
         if self.box:
             b = self.box
-            return r.fit_blur(src, [b[0] * sw, b[1] * sh, b[2] * sw, b[3] * sh], W, PANEL_H)
+            return r.fit_blur(src, [b[0] * sw, b[1] * sh, b[2] * sw, b[3] * sh], W, self.ph)
         if k % 10 == 0 or self.gw is None:
             g = r.group_box(src, sw, sh, self.minw)
             if g is not None:
@@ -176,7 +203,7 @@ class Framer:
             self.gx += (self.tgt[0] - self.gx) * 0.06
             self.gw += (self.tgt[1] - self.gw) * (0.12 if self.tgt[1] > self.gw else 0.03)
         x0 = min(max(0, self.gx - self.gw / 2), sw - self.gw)
-        return r.fit_blur(src, [x0, 0, self.gw, sh], W, PANEL_H)
+        return r.fit_blur(src, [x0, 0, self.gw, sh], W, self.ph)
 
 
 # ---------------------------------------------------------------- build
@@ -186,8 +213,10 @@ def P(p):
 
 def build(plan, outdir, preview=False, whisper_model="small.en"):
     cid = plan["id"]
-    items = plan["items"]
+    items = [dict(it) for it in plan["items"]]
     n_ranks = max(it["rank"] for it in items)
+    lay = LAYOUTS[plan.get("layout", "overlay")]
+    ph = lay["panel_h"]
     speed = plan.get("speed", 1.0)
 
     # snap every cut into a pause so nobody is cut off mid-sentence
@@ -198,6 +227,20 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
             it["start"], it["end"] = r.snap_to_pauses(it["start"], it["end"], words, env)
         print(f"[{cid}] #{it['rank']} {it['label']!r} {it['start']:.2f}-{it['end']:.2f}")
 
+    # teaser: open on the first seconds of the #1 moment with the whole list showing.
+    # Its end is snapped into a pause too, so the teaser never cuts a word in half.
+    if plan.get("teaser"):
+        top = min(items, key=lambda i: i["rank"])
+        tz = dict(top, teaser=True)
+        te = top["start"] + plan["teaser"]
+        if top.get("words"):
+            words = json.load(open(P(top["words"])))
+            _, te = r.snap_to_pauses(top["start"], te, words, r._quiet_level(P(top["video"])), back=1.0, fwd=1.5)
+        tz["end"] = te
+        items.insert(0, tz)
+        print(f"[{cid}] teaser {tz['start']:.2f}-{tz['end']:.2f}")
+    real = [it for it in items if not it.get("teaser")]
+    all_ranks = {it["rank"] for it in real}
     # timeline
     t = 0.0
     for it in items:
@@ -231,8 +274,9 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
         for g in r.group_words(words):
             caps.append((g[0]["s"], g[-1]["e"], g))
 
-    title = title_img(plan["title"], plan.get("highlight", ["JOE", "BART", "BARTOLOZZI"]))
-    notes = {it["rank"]: note_img(it["note"]) for it in items if it.get("note")}
+    title = title_img(plan["title"], plan.get("highlight", ["JOE", "BART", "BARTOLOZZI"]),
+                      plan.get("highlight_color", "blue"), plan.get("title_font", "montserrat"))
+    notes = {it["rank"]: note_img(it["note"]) for it in real if it.get("note")}
 
     enc = subprocess.Popen(
         ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
@@ -247,40 +291,43 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
     shown, layer_cache = set(), {}
     cover_frame = None
     th = plan.get("thumb", {})
-    th_rank = th.get("rank", min(it["rank"] for it in items))
+    th_rank = th.get("rank", min(all_ranks))
     fi = 0
     for it in items:
         video = P(it["video"])
         sw0, sh0 = r.probe(video)
         sc = min(1.0, 1920 / sw0)
         sw, sh = int(sw0 * sc) // 2 * 2, int(sh0 * sc) // 2 * 2
-        framer = Framer(sw, sh, it.get("box"))
-        shown.add(it["rank"])
+        framer = Framer(sw, sh, it.get("box"), ph)
+        teaser = it.get("teaser")
+        if not teaser:
+            shown.add(it["rank"])
         nframes = int(round(it["dur"] * FPS))
         for k, src in enumerate(r.read_frames(video, it["start"], it["end"] - it["start"], speed, sw, sh)):
             if k >= nframes:
                 break
             frame = base.copy()
-            frame[PANEL_Y:PANEL_Y + PANEL_H] = framer(src, k)
+            frame[PANEL_Y:PANEL_Y + ph] = framer(src, k)
             tl = k / FPS
-            pop = (it["rank"], tl / 0.35) if tl < 0.35 else None
-            key = (frozenset(shown), None if pop is None else round(pop[1], 2))
+            vis = all_ranks if teaser else shown
+            pop = (it["rank"], tl / 0.35) if tl < 0.35 and not teaser else None
+            key = (frozenset(vis), None if pop is None else round(pop[1], 2))
             if key not in layer_cache:
                 if len(layer_cache) > 64:
                     layer_cache.clear()
-                layer_cache[key] = list_layer(items, n_ranks, shown, pop)
+                layer_cache[key] = list_layer(real, n_ranks, vis, pop, lay)
             r.paste_rgba(frame, layer_cache[key], W / 2, H / 2)
-            if it["rank"] in notes:
-                r.paste_rgba(frame, notes[it["rank"]], W / 2, PANEL_Y + PANEL_H - 150)
+            if it["rank"] in notes and not teaser:
+                r.paste_rgba(frame, notes[it["rank"]], W / 2, PANEL_Y + ph - 130)
             if caps:
                 ot = it["o0"] + tl
                 for s, e, g in caps:
                     if s <= ot < e:
                         act = max(i for i, w in enumerate(g) if w["s"] <= ot) if any(w["s"] <= ot for w in g) else 0
                         ci = r.caption_img(g, act, plan.get("emphasis", []))
-                        r.paste_rgba(frame, ci, W / 2, PANEL_Y + PANEL_H - 160)
+                        r.paste_rgba(frame, ci, W / 2, PANEL_Y + ph - 160)
                         break
-            if it["rank"] == th_rank and cover_frame is None and tl >= th.get("t", it["dur"] * 0.4):
+            if it["rank"] == th_rank and not teaser and cover_frame is None and tl >= th.get("t", it["dur"] * 0.4):
                 cover_frame = frame.copy()
             enc.stdin.write(frame.tobytes())
             fi += 1
@@ -294,13 +341,13 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
     if cover_frame is None:
         cover_frame = frame
     cov = cover_frame.copy()
-    cov[PANEL_Y:PANEL_Y + PANEL_H] = r.punch_up(cov[PANEL_Y:PANEL_Y + PANEL_H])
-    r.paste_rgba(cov, list_layer(items, n_ranks, {it["rank"] for it in items}, None), W / 2, H / 2)
+    cov[PANEL_Y:PANEL_Y + ph] = r.punch_up(cov[PANEL_Y:PANEL_Y + ph])
+    r.paste_rgba(cov, list_layer(real, n_ranks, all_ranks, None, lay), W / 2, H / 2)
     cv2.imwrite(os.path.join(outdir, f"{cid}_thumb.jpg"), cov, [cv2.IMWRITE_JPEG_QUALITY, 92])
 
     with open(os.path.join(outdir, f"{cid}.txt"), "w") as f:
         f.write(plan.get("yt_title", plan["title"]) + "\n\n")
-        for it in sorted(items, key=lambda i: i["rank"]):
+        for it in sorted(real, key=lambda i: i["rank"]):
             f.write(f"{it['rank']}. {it['label']} {it.get('emoji', '')}\n")
         f.write("\n#joebartolozzi #joebart #streamer #funny #shorts " + plan.get("tags", "") + "\n")
     print(f"[{cid}] done -> {os.path.join(outdir, cid + '.mp4')} ({total:.1f}s)")
