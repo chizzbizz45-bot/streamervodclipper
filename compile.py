@@ -10,7 +10,8 @@ The format (studied from 4 viral Joe Bart ranking Shorts, see references/joe_ran
   * clips usually play as a countdown, #N first and #1 last (play order = list order, so any order works)
   * as each clip starts its label pops into its slot (short phrase + emoji) and stays
   * optional teaser: open on ~2 s of the #1 moment with the whole list filled, then start the countdown
-  * raw moments, hard cuts, original audio only: no music, no SFX, no zooms, no captions by default
+  * raw moments, hard cuts, original audio, no music, no zooms, no captions by default
+  * SFX (the user wants them): a pop as each label lands, plus a hit on each punchline (item "sfx")
   * every cut lands in a pause (render.snap_to_pauses), so nobody is cut off mid-sentence
 
 Usage:  python compile.py plans/my_ranking.json [--preview]
@@ -31,6 +32,9 @@ Plan:
      "note": "Joe gets pranked"},          # optional small italic line under the list
     ...
   ],
+  "reveal_sfx": "pop",                     # sound as each label pops in (null = none); "reveal_vol": 0.45
+  "top_sfx": "bass",                       # optional: different sound for the #1 reveal
+  # per item: "sfx": [[source_sec, "vineboom"], [source_sec, "fahhh", 0.4]]  -> punchline hits
   "captions": false,                       # optional word captions at the bottom of the panel
   "speed": 1.0,
   "thumb": {"rank": 1, "t": 3.0}           # optional: cover frame = item with that rank, t seconds in
@@ -258,6 +262,18 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
             ramp = np.linspace(0, 1, fade, dtype=np.float32)[:, None]
             a[:fade] *= ramp; a[-fade:] *= ramp[::-1]
         r.add(mix, a, it["o0"], 1.0)
+        if it.get("teaser"):
+            continue
+        # a pop as each label lands in the list (#1 gets a heavier hit), then the item's punchline SFX
+        rs = plan.get("reveal_sfx", "pop")
+        if rs:
+            name = plan.get("top_sfx", rs) if it["rank"] == min(all_ranks) else rs
+            r.add(mix, r.sfx(name), it["o0"], plan.get("reveal_vol", 0.45))
+        for e in it.get("sfx", []):
+            t, name = e[0], e[1]
+            if it["start"] <= t < it["end"]:
+                vol = e[2] if len(e) > 2 else r.SFX_GAIN.get(name, 0.6)
+                r.add(mix, r.sfx(name), it["o0"] + (t - it["start"]) / speed, vol)
     mix = mix[:int(total * SR)]
     mix_path = os.path.join(outdir, f".{cid}.f32")
     mix.astype(np.float32).tofile(mix_path)
