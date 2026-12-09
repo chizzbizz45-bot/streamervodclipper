@@ -272,18 +272,13 @@
    ],
    "segments": [
     {
-     "start": 125.3,
+     "start": 122.0,
      "end": 127.6,
      "role": "hook"
     },
     {
-     "start": 9.8,
+     "start": 4.5,
      "end": 25.0,
-     "role": "main"
-    },
-    {
-     "start": 125.3,
-     "end": 127.6,
      "role": "main"
     },
     {
@@ -293,7 +288,7 @@
     },
     {
      "start": 141.2,
-     "end": 142.6,
+     "end": 148.5,
      "role": "main"
     }
    ],
@@ -304,7 +299,7 @@
    "music": "sneaky",
    "events": [
     {
-     "t": 127.3,
+     "t": 125.0,
      "sfx": "vineboom",
      "fx": "zoom"
     }
@@ -315,11 +310,16 @@
     "happy",
     "vacation",
     "NPCs",
-    "head's"
+    "head's",
+    "DISAPPEARED",
+    "missing"
    ],
    "tags": "#gta6 #gta #joebartolozzi #gaming",
    "description": "The second Joe beats GTA 6 the model citizen act is over.",
-   "fix": {}
+   "fix": {
+    "heads": "HEAD'S",
+    "disappear": "DISAPPEARED"
+   }
   }
  ]
 }
