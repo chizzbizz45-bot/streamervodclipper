@@ -42,6 +42,9 @@ SPLIT_TOP = 780  # facecam panel height in split layout
 
 SFX = {"fahhh": "fahhh.mp3", "flash": "camera flash.mp3", "riser": "metallic riser.mp3",
        "right": "right.mp3", "wrong": "wrong.mp3", "vineboom": "vineboom.mp3", "bass": "bass impact.mp3", "pop": "pop.mp3"}
+# Joe's voice must sit clearly above everything else: music and every SFX are scaled by this
+# (0.55 = about -5 dB relative to the voice). User request: "increase Joe's volume vs music and SFX".
+BED_GAIN = 0.55
 SFX_GAIN = {"fahhh": 0.55, "flash": 0.5, "riser": 0.5, "right": 0.55, "wrong": 0.25,
             "vineboom": 0.75, "bass": 0.8, "pop": 0.8}
 YELLOW, RED, WHITE = (255, 225, 0), (255, 60, 60), (255, 255, 255)
@@ -702,7 +705,7 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     if music is not None:
         env = envelope(voice)
         thr = np.percentile(env, 70) + 1e-4
-        g = 0.16 * (1 - 0.6 * np.clip(env / thr, 0, 1))
+        g = 0.16 * BED_GAIN * (1 - 0.7 * np.clip(env / thr, 0, 1))
         if riser_start is not None:
             a, b = int(riser_start * SR), int(payoff * SR)
             g[a:b] *= 0.35
@@ -714,7 +717,7 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
             a = sfx(e["sfx"])
             if e.get("end"):
                 a = a[-int((e["end"] - e["ot"]) * SR):]  # riser: trim from the front so it lands on the payoff
-            add(mix, a, e["ot"], e.get("vol", SFX_GAIN.get(e["sfx"], 0.6)))
+            add(mix, a, e["ot"], BED_GAIN * e.get("vol", SFX_GAIN.get(e["sfx"], 0.6)))
     mix = np.clip(mix, -1, 1)
     os.makedirs(outdir, exist_ok=True)
     tmp = os.path.join(outdir, f".{cid}")

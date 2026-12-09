@@ -12,6 +12,7 @@
 ## Standing preferences (apply to everything new; never redo already-delivered clips unless asked)
 - "From now on" means future clips only; don't re-render past ones.
 - No progress bar.
+- Joe's voice must be clearly louder than music and SFX (`BED_GAIN` in render.py scales all music/SFX, also used by compile.py).
 - Keep the `wrong` buzzer quiet and at most one per clip.
 - Every cut and the ending must land in a pause: nobody mid-sentence (snap_to_pauses does this; check the printed cuts).
 - If several people are in focus/talking, keep them all in frame (track layout / group framing).

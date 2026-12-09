@@ -280,13 +280,13 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
     n = int(total * SR)
     voice, fx = mix[:n], fx[:n]
     voice *= 0.7 / max(np.abs(voice).max(), 1e-4)   # same level SFX gains were tuned for in render.py
-    mix = voice + fx
+    mix = voice + fx * r.BED_GAIN   # keep Joe clearly above SFX and music
     # optional faint music, ducked hard whenever someone talks
     music, music_name = r.pick_music(plan.get("music", "funny"), cid, total)
     if music is not None:
         env = r.envelope(voice)
         thr = np.percentile(env, 70) + 1e-4
-        g = plan.get("music_vol", 0.08) * (1 - 0.75 * np.clip(env / thr, 0, 1))
+        g = plan.get("music_vol", 0.08) * r.BED_GAIN * (1 - 0.75 * np.clip(env / thr, 0, 1))
         fi = int(0.3 * SR); g[:fi] *= np.linspace(0, 1, fi)
         fo = int(0.8 * SR); g[-fo:] *= np.linspace(1, 0, fo)
         mix += music[:n] * g[:, None]
