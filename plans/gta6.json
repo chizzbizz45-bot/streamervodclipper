@@ -1,0 +1,325 @@
+{
+ "clips": [
+  {
+   "id": "gta_ending",
+   "video": "work/gta6/v/ending_720.mp4",
+   "words": "work/gta6/v/ending_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    318,
+    327,
+    185
+   ],
+   "segments": [
+    {
+     "start": 64.6,
+     "end": 68.4,
+     "role": "hook"
+    },
+    {
+     "start": 83.0,
+     "end": 101.2,
+     "role": "main"
+    },
+    {
+     "start": 155.6,
+     "end": 165.0,
+     "role": "main"
+    },
+    {
+     "start": 200.0,
+     "end": 216.8,
+     "role": "main"
+    },
+    {
+     "start": 288.6,
+     "end": 294.3,
+     "role": "main"
+    },
+    {
+     "start": 341.5,
+     "end": 358.8,
+     "role": "main"
+    },
+    {
+     "start": 367.3,
+     "end": 370.4,
+     "role": "main"
+    }
+   ],
+   "payoff": 92.7,
+   "hook_text": "JOE'S REACTION TO THE GTA 6 ENDING",
+   "thumb_text": "GTA 6 ENDING REACTION",
+   "speed": 1.08,
+   "music": "sneaky",
+   "events": [
+    {
+     "t": 213.9,
+     "sfx": "wrong"
+    },
+    {
+     "t": 369.9,
+     "sfx": "vineboom",
+     "fx": "zoom"
+    }
+   ],
+   "emphasis": [
+    "ending",
+    "prison",
+    "butt",
+    "pedicure",
+    "toes",
+    "worth",
+    "son",
+    "four",
+    "seven"
+   ],
+   "tags": "#gta6 #gta #joebartolozzi #gaming",
+   "description": "Joe finally beats GTA 6 and reacts to the ending.",
+   "fix": {
+    "Tommaso,": "TOMMASO,",
+    "Tommaso": "TOMMASO"
+   },
+   "caption_override": [
+    [
+     87.3,
+     88.3,
+     "THEY'RE GONNA STRIP SEARCH ME"
+    ]
+   ]
+  },
+  {
+   "id": "gta_method",
+   "video": "work/gta6/v/method_720.mp4",
+   "words": "work/gta6/v/method_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    318,
+    327,
+    185
+   ],
+   "segments": [
+    {
+     "start": 22.8,
+     "end": 26.4,
+     "role": "hook"
+    },
+    {
+     "start": 13.9,
+     "end": 29.4,
+     "role": "main"
+    },
+    {
+     "start": 95.4,
+     "end": 106.7,
+     "role": "main"
+    }
+   ],
+   "payoff": 26.1,
+   "hook_text": "JOE FOUND THE METHOD IN GTA 6",
+   "thumb_text": "THE METHOD",
+   "speed": 1.1,
+   "music": "sneaky",
+   "events": [
+    {
+     "t": 100.1,
+     "sfx": "vineboom",
+     "fx": "zoom"
+    }
+   ],
+   "emphasis": [
+    "method",
+    "hats",
+    "beanie",
+    "hearts"
+   ],
+   "tags": "#gta6 #gta #joebartolozzi #gaming",
+   "description": "Joe discovers the method to max out Lucia's love.",
+   "fix": {}
+  },
+  {
+   "id": "gta_ratted",
+   "video": "work/gta6/v/routed_720.mp4",
+   "words": "work/gta6/v/routed_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    318,
+    327,
+    185
+   ],
+   "segments": [
+    {
+     "start": 25.6,
+     "end": 29.6,
+     "role": "hook"
+    },
+    {
+     "start": 16.1,
+     "end": 21.5,
+     "role": "main"
+    },
+    {
+     "start": 25.6,
+     "end": 36.1,
+     "role": "main"
+    },
+    {
+     "start": 43.4,
+     "end": 48.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 47.8,
+   "hook_text": "GEORGIE RATTED JOE OUT",
+   "thumb_text": "HE RATTED ME OUT",
+   "speed": 1.1,
+   "music": "rage",
+   "events": [
+    {
+     "t": 30.0,
+     "sfx": "vineboom",
+     "fx": "shake"
+    }
+   ],
+   "emphasis": [
+    "ratted",
+    "surrendering",
+    "dork",
+    "Georgie"
+   ],
+   "tags": "#gta6 #gta #joebartolozzi #gaming",
+   "description": "Georgie snitches and Joe refuses to go down quietly.",
+   "fix": {
+    "pull": "POOL"
+   }
+  },
+  {
+   "id": "gta_skyscraper",
+   "video": "work/gta6/v/ff_720.mp4",
+   "words": "work/gta6/v/ff_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    318,
+    327,
+    185
+   ],
+   "segments": [
+    {
+     "start": 54.5,
+     "end": 57.2,
+     "role": "hook"
+    },
+    {
+     "start": 14.4,
+     "end": 23.3,
+     "role": "main"
+    },
+    {
+     "start": 29.4,
+     "end": 33.1,
+     "role": "main"
+    },
+    {
+     "start": 44.0,
+     "end": 61.0,
+     "role": "main"
+    },
+    {
+     "start": 79.5,
+     "end": 86.5,
+     "role": "main"
+    }
+   ],
+   "payoff": 56.5,
+   "hook_text": "GTA 6 WENT FULL FAST & FURIOUS",
+   "thumb_text": "IMPOSSIBLE JUMP",
+   "speed": 1.12,
+   "music": "funny",
+   "events": [
+    {
+     "t": 23.1,
+     "sfx": "vineboom",
+     "fx": "zoom"
+    }
+   ],
+   "emphasis": [
+    "fast",
+    "furious",
+    "impossible",
+    "football",
+    "skyscrapers"
+   ],
+   "tags": "#gta6 #gta #joebartolozzi #gaming",
+   "description": "Jumping a car between two skyscrapers in GTA 6.",
+   "fix": {
+    "helly": "HELI"
+   }
+  },
+  {
+   "id": "gta_beach",
+   "video": "work/gta6/v/beach_720.mp4",
+   "words": "work/gta6/v/beach_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    318,
+    327,
+    185
+   ],
+   "segments": [
+    {
+     "start": 125.3,
+     "end": 127.6,
+     "role": "hook"
+    },
+    {
+     "start": 9.8,
+     "end": 25.0,
+     "role": "main"
+    },
+    {
+     "start": 125.3,
+     "end": 127.6,
+     "role": "main"
+    },
+    {
+     "start": 130.6,
+     "end": 139.5,
+     "role": "main"
+    },
+    {
+     "start": 141.2,
+     "end": 142.6,
+     "role": "main"
+    }
+   ],
+   "payoff": 134.4,
+   "hook_text": "JOE AFTER BEATING GTA 6",
+   "thumb_text": "MODEL CITIZEN",
+   "speed": 1.1,
+   "music": "sneaky",
+   "events": [
+    {
+     "t": 127.3,
+     "sfx": "vineboom",
+     "fx": "zoom"
+    }
+   ],
+   "emphasis": [
+    "model",
+    "citizen",
+    "happy",
+    "vacation",
+    "NPCs",
+    "head's"
+   ],
+   "tags": "#gta6 #gta #joebartolozzi #gaming",
+   "description": "The second Joe beats GTA 6 the model citizen act is over.",
+   "fix": {}
+  }
+ ]
+}
