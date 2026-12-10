@@ -1,6 +1,6 @@
 {
  "id": "rank_games",
- "title": "Ranking Joe Bart's funniest gaming moments",
+ "title": "Ranking Joe Bart's funniest random gaming moments",
  "highlight": [
   "JOE",
   "BART'S"
@@ -38,13 +38,7 @@
    "end": 35.5,
    "label": "hot dog man",
    "emoji": "🌭",
-   "sfx": [
-    [
-     32.5,
-     "fahhh",
-     0.4
-    ]
-   ]
+   "sfx": []
   },
   {
    "rank": 4,

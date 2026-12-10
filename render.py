@@ -50,7 +50,7 @@ SFX_GAIN = {"fahhh": 0.3, "flash": 0.5, "riser": 0.5, "right": 0.55, "wrong": 0.
             "vineboom": 0.38, "bass": 0.8, "pop": 0.8}
 YELLOW, RED, WHITE = (255, 225, 0), (255, 60, 60), (255, 255, 255)
 SUB_RED = (255, 20, 20)
-FADE_SFX = {"vineboom": (0.08, 0.55)}  # name: (seconds at full level, fade-out seconds)
+FADE_SFX = {"vineboom": (0.12, 1.0)}  # name: (seconds at full level, fade-out seconds)
 SUB_DUR = 2.4  # seconds the subscribe pop-up stays up
 
 
@@ -540,12 +540,14 @@ def sfx(name):
         p = A("sfx", SFX.get(name, name))
         a = read_audio(p)
         a /= max(1e-4, np.abs(a).max())
-        if name in FADE_SFX:  # short hit, then a smooth fade so the speech after it stays clear
+        if name in FADE_SFX:  # hit, then it steadily gets quieter until you can't hear it (a decay, not a cut)
             hold, tail = FADE_SFX[name]
             n0, n1 = int(hold * SR), int((hold + tail) * SR)
             a = a[:n1].copy()
+            m = len(a) - n0
             env = np.ones(len(a), np.float32)
-            env[n0:] = np.cos(np.linspace(0, np.pi / 2, len(a) - n0)) ** 2
+            env[n0:] = 10 ** (-45 / 20 * np.linspace(0, 1, m))  # straight line in dB: 0 -> -45 dB
+            env[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))
             a *= env[:, None]
         _sfx_cache[name] = a
     return _sfx_cache[name]
@@ -699,9 +701,13 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     if auto:
         if clip.get("intro_sfx", True):  # keep it, but quieter and with no zoom (user: "sometimes overdone")
             ev.append({"ot": 0.0, "sfx": "fahhh", "fx": None})
+        only_key = clip.get("flash") == "intro_replay"  # flash only after the hook and after the slow-mo replay
         for i, s in enumerate(tl[1:], 1):
-            if "replay" in (s.get("role"), tl[i - 1].get("role")):
-                continue  # no flash going into/out of a slow-mo replay (user: "it ruins it")
+            prev = tl[i - 1].get("role")
+            if only_key and prev not in ("hook", "replay"):
+                continue
+            if s.get("role") == "replay" or (prev == "replay" and not only_key):
+                continue  # never flash going into a slow-mo replay (user: "it ruins it")
             ev.append({"ot": s["o0"], "sfx": "flash", "fx": "flash"})
         if payoff is not None:
             rl = len(sfx("riser")) / SR

@@ -21,8 +21,10 @@
 - Go easy on zooms: small punch-ins and light shake only.
 - Jump scares: what scares him must be clearly visible (crop/brighten the gameplay, slow-mo `replay` segment,
   `"snap": false` so the scare frame isn't cut). If it's not actually on screen in the VOD, say so.
-- No flash effect going into (or out of) a slow-mo replay.
-- Vine boom: quiet, short hit then a smooth fade (`FADE_SFX`) so you still hear what's said after it.
+- No flash effect going into a slow-mo replay. Jump-scare clips: `"flash": "intro_replay"` (camera flash only after
+  the intro/hook and after the slow-mo). Intro should include a bit of build-up, not open straight on the scream.
+- Vine boom: quiet, and it decays (steadily quieter until inaudible, `FADE_SFX`), never an abrupt cut, so you still
+  hear what's said after it. No `fahhh` inside compilations.
 - Keep the `wrong` buzzer quiet and at most one per clip.
 - Every cut and the ending must land in a pause: nobody mid-sentence (snap_to_pauses does this; check the printed cuts).
 - If several people are in focus/talking, keep them all in frame (track layout / group framing).
