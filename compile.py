@@ -289,6 +289,17 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
             if it["start"] <= t < it["end"]:
                 vol = e[2] if len(e) > 2 else r.SFX_GAIN.get(name, 0.6)
                 r.add(fx, r.sfx(name), it["o0"] + (t - it["start"]) / speed, vol)
+    # subscribe pop-up (plan "subscribe": false to turn off, or {"out": sec, "text", "sub"}); default: 1.2 s into
+    # the 2nd moment, so it lands once people are hooked but well before the end
+    sub_cfg = plan.get("subscribe", True)
+    sub_t = sub_img = None
+    if sub_cfg:
+        sub_cfg = sub_cfg if isinstance(sub_cfg, dict) else {}
+        real_items = [it for it in items if not it.get("teaser")]
+        sub_t = sub_cfg.get("out", real_items[min(1, len(real_items) - 1)]["o0"] + 1.2)
+        sub_t = min(max(0.0, sub_t), max(0.0, total - r.SUB_DUR))
+        sub_img = r.subscribe_img(sub_cfg.get("text", "SUBSCRIBE"), sub_cfg.get("sub", "for more Joe"))
+        r.add(fx, r.sfx("pop"), sub_t, r.SFX_GAIN["pop"])
     n = int(total * SR)
     voice, fx = mix[:n], fx[:n]
     voice *= 0.7 / max(np.abs(voice).max(), 1e-4)   # same level SFX gains were tuned for in render.py
@@ -373,6 +384,8 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
                         break
             if it["rank"] == th_rank and not teaser and cover_frame is None and tl >= th.get("t", it["dur"] * 0.4):
                 cover_frame = frame.copy()
+            if sub_t is not None:
+                r.paste_subscribe(frame, sub_img, it["o0"] + tl - sub_t)
             enc.stdin.write(frame.tobytes())
             fi += 1
         # pad if the decoder came up short so audio and video stay in step

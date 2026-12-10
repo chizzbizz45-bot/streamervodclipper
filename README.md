@@ -48,7 +48,8 @@ The format, studied from 4 viral Joe Bart ranking Shorts (breakdown in `referenc
   `"highlight_color"`: blue / yellow / red / `#RRGGBB`; `"title_font": "anton"` for the old look)
 - each moment fills a ~4:5 panel (y 300-1650), framed on everyone who's talking; black band underneath
 - a list 1..N on the left over the video starts empty; it usually counts down, #N first and #1 (the best) last
-  (play order = the order of `items`; mix it for retention, e.g. #3, #5, #2, #4, #1)
+  (play order = the order of `items`; mix it for retention and keep #1 in the middle or second to last, e.g. #3, #5, #4, #1, #2)
+- subscribe pop-up on by default (`"subscribe": false` or `{"out": sec}`)
 - `"facecam": [x,y,w,h]` (source px): gaming layout with the cam on top and the game below
 - when a moment starts, its label pops into its slot (a short phrase + emoji) and stays there
 - `"teaser": 2.0` opens on ~2 s of the #1 moment with the whole list showing, then starts the countdown

@@ -344,18 +344,30 @@
      "brighten": 1.5
     },
     {
-     "start": 24.6,
-     "end": 25.9,
-     "role": "replay",
-     "fit": "fit",
-     "speed": 0.4,
-     "snap": false,
-     "brighten": 1.5
+     "start": 32.8,
+     "end": 35.5,
+     "role": "main",
+     "snap": false
     },
     {
-     "start": 32.8,
+     "start": 22.85,
+     "end": 23.35,
+     "role": "replay",
+     "speed": 0.3,
+     "crop": [
+      0.47,
+      0.38,
+      0.27,
+      0.5
+     ],
+     "brighten": 1.5,
+     "snap": false
+    },
+    {
+     "start": 35.5,
      "end": 37.6,
-     "role": "main"
+     "role": "main",
+     "snap": false
     }
    ],
    "payoff": 25.8,

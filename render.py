@@ -27,7 +27,7 @@ Plan format (times are in SOURCE seconds; the renderer maps them to the sped-up 
   }]
 }
 Automatic edits added to every clip (turn off with "auto": false):
-  quiet fahhh at 0:00 ("intro_sfx": false to skip), camera flash + white flash at every cut, metallic riser ending on the payoff,
+  quiet fahhh at 0:00 ("intro_sfx": false to skip), camera flash + white flash at every cut (not into/out of a replay), metallic riser ending on the payoff,
   bass impact + small zoom punch + light shake on the payoff, music ducked under his voice and dipped during the riser,
   slow push-in on every shot, word-by-word captions, title box (no progress bar: viewers shouldn't know when it ends).
 """
@@ -47,9 +47,10 @@ SFX = {"fahhh": "fahhh.mp3", "flash": "camera flash.mp3", "riser": "metallic ris
 # (0.55 = about -5 dB relative to the voice). User request: "increase Joe's volume vs music and SFX".
 BED_GAIN = 0.55
 SFX_GAIN = {"fahhh": 0.3, "flash": 0.5, "riser": 0.5, "right": 0.55, "wrong": 0.25,
-            "vineboom": 0.75, "bass": 0.8, "pop": 0.8}
+            "vineboom": 0.38, "bass": 0.8, "pop": 0.8}
 YELLOW, RED, WHITE = (255, 225, 0), (255, 60, 60), (255, 255, 255)
 SUB_RED = (255, 20, 20)
+FADE_SFX = {"vineboom": (0.08, 0.55)}  # name: (seconds at full level, fade-out seconds)
 SUB_DUR = 2.4  # seconds the subscribe pop-up stays up
 
 
@@ -357,6 +358,23 @@ def subscribe_img(text="SUBSCRIBE", sub="for more Joe"):
     return np.array(img)
 
 
+def paste_subscribe(frame, img, age, y=None):
+    """Subscribe pop-up `age` seconds after it appears: pop-in with overshoot, gentle pulse, quick pop-out."""
+    left = SUB_DUR - age
+    if age < 0 or left <= 0:
+        return
+    if age < 0.12:
+        k = 0.2 + 1.0 * age / 0.12
+    elif age < 0.22:
+        k = 1.2 - 0.2 * (age - 0.12) / 0.1
+    else:
+        k = 1.0 + 0.035 * np.sin((age - 0.22) * 9)
+    if left < 0.15:
+        k *= max(0.05, left / 0.15)
+    si = img if abs(k - 1) < 0.01 else cv2.resize(img, (max(2, int(img.shape[1] * k)), max(2, int(img.shape[0] * k))))
+    paste_rgba(frame, si, W / 2, H - 200 if y is None else y)
+
+
 def subscribe_time(total, hook_end, riser_start, payoff):
     """When to show the pop-up: in the rise (after the hook, before the riser/payoff build).
     Falls back to right after the payoff, then to the very end."""
@@ -522,6 +540,13 @@ def sfx(name):
         p = A("sfx", SFX.get(name, name))
         a = read_audio(p)
         a /= max(1e-4, np.abs(a).max())
+        if name in FADE_SFX:  # short hit, then a smooth fade so the speech after it stays clear
+            hold, tail = FADE_SFX[name]
+            n0, n1 = int(hold * SR), int((hold + tail) * SR)
+            a = a[:n1].copy()
+            env = np.ones(len(a), np.float32)
+            env[n0:] = np.cos(np.linspace(0, np.pi / 2, len(a) - n0)) ** 2
+            a *= env[:, None]
         _sfx_cache[name] = a
     return _sfx_cache[name]
 
@@ -674,7 +699,9 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     if auto:
         if clip.get("intro_sfx", True):  # keep it, but quieter and with no zoom (user: "sometimes overdone")
             ev.append({"ot": 0.0, "sfx": "fahhh", "fx": None})
-        for s in tl[1:]:
+        for i, s in enumerate(tl[1:], 1):
+            if "replay" in (s.get("role"), tl[i - 1].get("role")):
+                continue  # no flash going into/out of a slow-mo replay (user: "it ruins it")
             ev.append({"ot": s["o0"], "sfx": "flash", "fx": "flash"})
         if payoff is not None:
             rl = len(sfx("riser")) / SR
@@ -903,19 +930,8 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
                 ti = title if s_ == 1.0 else cv2.resize(title, (int(title.shape[1] * s_), int(title.shape[0] * s_)))
                 paste_rgba(frame, ti, W / 2, title_y)
             # subscribe pop-up: scale pop-in with overshoot, gentle pulse, quick pop-out
-            if sub_t is not None and sub_t <= t < sub_t + SUB_DUR:
-                age, left = t - sub_t, sub_t + SUB_DUR - t
-                if age < 0.12:
-                    k = 0.2 + 1.0 * age / 0.12
-                elif age < 0.22:
-                    k = 1.2 - 0.2 * (age - 0.12) / 0.1
-                else:
-                    k = 1.0 + 0.035 * np.sin((age - 0.22) * 9)
-                if left < 0.15:
-                    k *= max(0.05, left / 0.15)
-                si = sub_img if abs(k - 1) < 0.01 else cv2.resize(
-                    sub_img, (max(2, int(sub_img.shape[1] * k)), max(2, int(sub_img.shape[0] * k))))
-                paste_rgba(frame, si, W / 2, H - 200)
+            if sub_t is not None:
+                paste_subscribe(frame, sub_img, t - sub_t)
             enc.stdin.write(frame.tobytes())
             fi += 1
     enc.stdin.close(); enc.wait()

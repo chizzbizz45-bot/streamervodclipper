@@ -47,21 +47,6 @@
    ]
   },
   {
-   "rank": 2,
-   "video": "work/games/v/farted_720.mp4",
-   "words": "work/games/v/farted_720.words.json",
-   "start": 21.3,
-   "end": 37.8,
-   "label": "fart kill",
-   "emoji": "💨",
-   "sfx": [
-    [
-     34.6,
-     "vineboom"
-    ]
-   ]
-  },
-  {
    "rank": 4,
    "video": "work/games/v/toilet_720.mp4",
    "words": "work/games/v/toilet_720.words.json",
@@ -88,6 +73,21 @@
     [
      45.4,
      "bass"
+    ]
+   ]
+  },
+  {
+   "rank": 2,
+   "video": "work/games/v/farted_720.mp4",
+   "words": "work/games/v/farted_720.words.json",
+   "start": 21.3,
+   "end": 37.8,
+   "label": "fart kill",
+   "emoji": "💨",
+   "sfx": [
+    [
+     34.6,
+     "vineboom"
     ]
    ]
   }

@@ -9,7 +9,8 @@
   Unlike the reference Shorts, the user wants SFX: pop on each label + one punchline hit per moment (vary them).
   Music in compilations: the user prefers faint music (default, ducked under speech).
   Order: do NOT go least→most funny. Mix it for retention: open with a weaker one, then the second best, etc.
-  (e.g. play #3, #5, #2, #4, #1; #1 still last). Gaming streams: set plan `"facecam"` so cam sits on top, game below.
+  Don't put #1 last either: middle or second to last
+  (e.g. play #3, #5, #4, #1, #2). Compilations get the subscribe pop-up too (default: 1.2 s into the 2nd moment). Gaming streams: set plan `"facecam"` so cam sits on top, game below.
 
 ## Standing preferences (apply to everything new; never redo already-delivered clips unless asked)
 - "From now on" means future clips only; don't re-render past ones.
@@ -20,6 +21,8 @@
 - Go easy on zooms: small punch-ins and light shake only.
 - Jump scares: what scares him must be clearly visible (crop/brighten the gameplay, slow-mo `replay` segment,
   `"snap": false` so the scare frame isn't cut). If it's not actually on screen in the VOD, say so.
+- No flash effect going into (or out of) a slow-mo replay.
+- Vine boom: quiet, short hit then a smooth fade (`FADE_SFX`) so you still hear what's said after it.
 - Keep the `wrong` buzzer quiet and at most one per clip.
 - Every cut and the ending must land in a pause: nobody mid-sentence (snap_to_pauses does this; check the printed cuts).
 - If several people are in focus/talking, keep them all in frame (track layout / group framing).
