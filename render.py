@@ -706,6 +706,8 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
             prev = tl[i - 1].get("role")
             if only_key and prev not in ("hook", "replay"):
                 continue
+            if clip.get("flash") == "first_last" and i not in (1, len(tl) - 1):
+                continue  # flash only on the first and the last transition
             if s.get("role") == "replay" or (prev == "replay" and not only_key):
                 continue  # never flash going into a slow-mo replay (user: "it ruins it")
             ev.append({"ot": s["o0"], "sfx": "flash", "fx": "flash"})
