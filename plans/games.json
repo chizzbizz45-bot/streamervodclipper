@@ -172,7 +172,7 @@
    ],
    "payoff": 18.7,
    "hook_text": "THE PAINTING GOT HIM",
-   "thumb_text": "THE PAINTING SCARED ME",
+   "thumb_text": "THE PAINTING SCARED JOE",
    "speed": 1.1,
    "music": "sneaky",
    "events": [
@@ -190,7 +190,10 @@
    "description": "A falling painting is all it took.",
    "fix": {},
    "intro_sfx": false,
-   "flash": "intro_replay"
+   "flash": "intro_replay",
+   "thumb": {
+    "t": 19.1
+   }
   },
   {
    "id": "g_rv_toilet",

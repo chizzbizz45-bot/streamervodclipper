@@ -30,7 +30,8 @@
 - If several people are in focus/talking, keep them all in frame (track layout / group framing).
 - Clips 12-20 s, start right on the action, payoff early. Visual-first moments beat story/talking moments
   (stats: puke-in-cup clip 60% stayed / 89% viewed; hamster story clip 37% stayed).
-- Put Joe on the thumbnail when he's in the moment. Joe Bartolozzi = blond, gold chain (on IRL streams often grey tee
+- Put Joe on the thumbnail when he's in the moment. Thumbnail text is about Joe in the third person ("SCARED JOE"/"HIM"),
+  never "ME": the channel isn't Joe's. Joe Bartolozzi = blond, gold chain (on IRL streams often grey tee
   or shirtless). Jynxzi = short blond hair, white tux / striped shirt in the Vegas streams.
 - Quality over quantity: offer any clip that has a real chance.
 - User liked: quick roast/story with a sharp punchline (e.g. Jynxzi "I looked like a lab experiment").
