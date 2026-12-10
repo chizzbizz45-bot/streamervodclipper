@@ -1,0 +1,379 @@
+{
+ "clips": [
+  {
+   "id": "g_poop_knife",
+   "video": "work/games/v/knife_720.mp4",
+   "words": "work/games/v/knife_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "segments": [
+    {
+     "start": 43.3,
+     "end": 45.6,
+     "role": "hook"
+    },
+    {
+     "start": 15.6,
+     "end": 16.8,
+     "role": "main"
+    },
+    {
+     "start": 26.9,
+     "end": 37.5,
+     "role": "main"
+    },
+    {
+     "start": 40.3,
+     "end": 45.6,
+     "role": "main"
+    },
+    {
+     "start": 52.0,
+     "end": 60.6,
+     "role": "main"
+    }
+   ],
+   "payoff": 44.6,
+   "hook_text": "MOM CAUGHT HIM WITH THE POOP KNIFE",
+   "thumb_text": "POOP KNIFE",
+   "speed": 1.1,
+   "music": "awkward",
+   "events": [
+    {
+     "t": 60.2,
+     "sfx": "vineboom",
+     "fx": "zoom"
+    }
+   ],
+   "emphasis": [
+    "poop",
+    "knife",
+    "shits",
+    "dump",
+    "clogged"
+   ],
+   "tags": "#joebartolozzi #gaming #funny #horror",
+   "description": "Joe needs the poop knife. Mom has other plans.",
+   "fix": {}
+  },
+  {
+   "id": "g_fart_kill",
+   "video": "work/games/v/farted_720.mp4",
+   "words": "work/games/v/farted_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "segments": [
+    {
+     "start": 31.6,
+     "end": 34.9,
+     "role": "hook"
+    },
+    {
+     "start": 21.4,
+     "end": 37.8,
+     "role": "main"
+    }
+   ],
+   "payoff": 33.1,
+   "hook_text": "HE KILLED A MAN WITH A FART",
+   "thumb_text": "FARTED ON HIS FACE",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [
+    {
+     "t": 34.6,
+     "sfx": "vineboom",
+     "fx": "zoom"
+    }
+   ],
+   "emphasis": [
+    "farted",
+    "dead",
+    "weed",
+    "killed"
+   ],
+   "tags": "#joebartolozzi #gaming #funny #horror",
+   "description": "Cindy wants the weed guy. Joe has bad news.",
+   "fix": {}
+  },
+  {
+   "id": "g_painting",
+   "video": "work/games/v/painting_720.mp4",
+   "words": "work/games/v/painting_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "segments": [
+    {
+     "start": 18.8,
+     "end": 21.5,
+     "role": "hook"
+    },
+    {
+     "start": 11.1,
+     "end": 23.0,
+     "role": "main"
+    },
+    {
+     "start": 27.5,
+     "end": 31.9,
+     "role": "main"
+    }
+   ],
+   "payoff": 19.1,
+   "hook_text": "THE PAINTING GOT HIM",
+   "thumb_text": "THE PAINTING SCARED ME",
+   "speed": 1.1,
+   "music": "sneaky",
+   "events": [
+    {
+     "t": 30.3,
+     "sfx": "vineboom"
+    }
+   ],
+   "emphasis": [
+    "painting",
+    "scared",
+    "monster"
+   ],
+   "tags": "#joebartolozzi #gaming #funny #horror",
+   "description": "A falling painting is all it took.",
+   "fix": {}
+  },
+  {
+   "id": "g_rv_toilet",
+   "video": "work/games/v/toilet_720.mp4",
+   "words": "work/games/v/toilet_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "segments": [
+    {
+     "start": 32.8,
+     "end": 35.8,
+     "role": "hook"
+    },
+    {
+     "start": 12.9,
+     "end": 18.0,
+     "role": "main"
+    },
+    {
+     "start": 24.2,
+     "end": 28.4,
+     "role": "main"
+    },
+    {
+     "start": 32.8,
+     "end": 38.0,
+     "role": "main"
+    },
+    {
+     "start": 40.3,
+     "end": 42.9,
+     "role": "main"
+    }
+   ],
+   "payoff": 41.6,
+   "hook_text": "SOMEONE'S USING HIS TOILET",
+   "thumb_text": "WHO'S IN MY TOILET?",
+   "speed": 1.1,
+   "music": "awkward",
+   "events": [
+    {
+     "t": 42.6,
+     "sfx": "vineboom",
+     "fx": "zoom"
+    }
+   ],
+   "emphasis": [
+    "toilet",
+    "shitting",
+    "turd",
+    "RV",
+    "wipe"
+   ],
+   "tags": "#joebartolozzi #gaming #funny #horror",
+   "description": "There's a stranger in Joe's RV bathroom.",
+   "fix": {
+    "bird": "TURD"
+   }
+  },
+  {
+   "id": "g_hotdog",
+   "video": "work/games/v/hotdog_720.mp4",
+   "words": "work/games/v/hotdog_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "segments": [
+    {
+     "start": 31.3,
+     "end": 32.9,
+     "role": "hook"
+    },
+    {
+     "start": 4.3,
+     "end": 11.2,
+     "role": "main"
+    },
+    {
+     "start": 13.4,
+     "end": 17.7,
+     "role": "main"
+    },
+    {
+     "start": 23.6,
+     "end": 35.5,
+     "role": "main"
+    }
+   ],
+   "payoff": 32.4,
+   "hook_text": "THE HOT DOG MAN IS NOT OK",
+   "thumb_text": "HE SHIT HIS PANTS",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [
+    {
+     "t": 25.6,
+     "sfx": "vineboom"
+    }
+   ],
+   "emphasis": [
+    "homeless",
+    "shit",
+    "pants",
+    "dirt",
+    "showered"
+   ],
+   "tags": "#joebartolozzi #gaming #funny #horror",
+   "description": "Joe roasts the hot dog guy. The hot dog guy confirms it.",
+   "fix": {}
+  },
+  {
+   "id": "g_naked_chair",
+   "video": "work/games/v/chair_720.mp4",
+   "words": "work/games/v/chair_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "segments": [
+    {
+     "start": 23.6,
+     "end": 26.5,
+     "role": "hook"
+    },
+    {
+     "start": 12.2,
+     "end": 26.5,
+     "role": "main"
+    },
+    {
+     "start": 32.8,
+     "end": 37.6,
+     "role": "main"
+    }
+   ],
+   "payoff": 25.8,
+   "hook_text": "HE SAW A NAKED MAN IN THE CHAIR",
+   "thumb_text": "WE'RE COOKED",
+   "speed": 1.1,
+   "music": "sneaky",
+   "events": [
+    {
+     "t": 36.7,
+     "sfx": "vineboom",
+     "fx": "zoom"
+    }
+   ],
+   "emphasis": [
+    "cooked",
+    "naked",
+    "chair",
+    "cross",
+    "hurt"
+   ],
+   "tags": "#joebartolozzi #gaming #funny #horror",
+   "description": "Joe was not ready to go to sleep.",
+   "fix": {}
+  },
+  {
+   "id": "g_narc",
+   "video": "work/games/v/narc_720.mp4",
+   "words": "work/games/v/narc_720.words.json",
+   "layout": "split",
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "segments": [
+    {
+     "start": 30.7,
+     "end": 32.6,
+     "role": "hook"
+    },
+    {
+     "start": 2.1,
+     "end": 10.7,
+     "role": "main"
+    },
+    {
+     "start": 16.7,
+     "end": 38.2,
+     "role": "main"
+    }
+   ],
+   "payoff": 32.3,
+   "hook_text": "THE GAS STATION GUY IS A NARC",
+   "thumb_text": "NARC LOSER",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [
+    {
+     "t": 37.3,
+     "sfx": "vineboom"
+    }
+   ],
+   "emphasis": [
+    "weed",
+    "narc",
+    "loser",
+    "gas"
+   ],
+   "tags": "#joebartolozzi #gaming #funny #horror",
+   "description": "No money, no gas. Joe offers weed.",
+   "fix": {
+    "lead": "WEED",
+    "litter.": "LITER."
+   }
+  }
+ ]
+}
