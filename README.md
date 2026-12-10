@@ -22,11 +22,13 @@ Use `--preview` for a fast low-quality test render. Use `--only <id>` to re-rend
 ## What every clip gets automatically
 | Moment | Sound | Visual |
 |---|---|---|
-| 0:00 (hook) | `fahhh` | zoom-in slam |
+| 0:00 (hook) | `fahhh` (quiet; `"intro_sfx": false` to skip) | – |
 | every cut | `camera flash` | white flash |
 | ~2.8 s before payoff | `metallic riser` (music dips) | – |
-| payoff | `bass impact` | zoom punch and shake |
-| cues Claude places | `vineboom` / `right` / `wrong` | zoom or shake |
+| payoff | `bass impact` | small zoom punch, light shake |
+| cues Claude places | `vineboom` / `right` / `wrong` | subtle zoom or shake |
+
+Per-segment options: `"speed"` (e.g. 0.3 for a slow-mo `"role": "replay"`), `"fit"`, `"crop"` ([x,y,w,h] fractions of the game), `"brighten"`, `"snap": false`.
 | during the rise (after the hook, before the riser) | `pop` | red **SUBSCRIBE / for more Joe** pops up at the bottom for 2.4 s |
 
 - Played 1.12x by default; pitch stays natural.
@@ -46,7 +48,8 @@ The format, studied from 4 viral Joe Bart ranking Shorts (breakdown in `referenc
   `"highlight_color"`: blue / yellow / red / `#RRGGBB`; `"title_font": "anton"` for the old look)
 - each moment fills a ~4:5 panel (y 300-1650), framed on everyone who's talking; black band underneath
 - a list 1..N on the left over the video starts empty; it usually counts down, #N first and #1 (the best) last
-  (play order = the order of `items`, so a non-countdown order works too)
+  (play order = the order of `items`; mix it for retention, e.g. #3, #5, #2, #4, #1)
+- `"facecam": [x,y,w,h]` (source px): gaming layout with the cam on top and the game below
 - when a moment starts, its label pops into its slot (a short phrase + emoji) and stays there
 - `"teaser": 2.0` opens on ~2 s of the #1 moment with the whole list showing, then starts the countdown
   (the teaser's end snaps into a pause as well)

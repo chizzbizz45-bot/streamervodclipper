@@ -1,0 +1,101 @@
+{
+ "id": "rank_games",
+ "title": "Ranking Joe Bart's funniest gaming moments",
+ "highlight": [
+  "JOE",
+  "BART'S"
+ ],
+ "music": "funny",
+ "top_sfx": "bass",
+ "thumb": {
+  "rank": 1,
+  "t": 11.0
+ },
+ "yt_title": "Ranking Joe Bart's funniest gaming moments 😭",
+ "tags": "#gaming #horror #poopkiller",
+ "items": [
+  {
+   "rank": 3,
+   "video": "work/games/v/painting_720.mp4",
+   "words": "work/games/v/painting_720.words.json",
+   "start": 15.8,
+   "end": 21.5,
+   "label": "the painting",
+   "emoji": "😭",
+   "sfx": [],
+   "box": [
+    0.25,
+    0,
+    0.533,
+    1
+   ]
+  },
+  {
+   "rank": 5,
+   "video": "work/games/v/hotdog_720.mp4",
+   "words": "work/games/v/hotdog_720.words.json",
+   "start": 23.6,
+   "end": 35.5,
+   "label": "hot dog man",
+   "emoji": "🌭",
+   "sfx": [
+    [
+     32.5,
+     "fahhh",
+     0.4
+    ]
+   ]
+  },
+  {
+   "rank": 2,
+   "video": "work/games/v/farted_720.mp4",
+   "words": "work/games/v/farted_720.words.json",
+   "start": 21.3,
+   "end": 37.8,
+   "label": "fart kill",
+   "emoji": "💨",
+   "sfx": [
+    [
+     34.6,
+     "vineboom"
+    ]
+   ]
+  },
+  {
+   "rank": 4,
+   "video": "work/games/v/toilet_720.mp4",
+   "words": "work/games/v/toilet_720.words.json",
+   "start": 24.2,
+   "end": 38.0,
+   "label": "RV toilet",
+   "emoji": "🚽",
+   "sfx": [
+    [
+     35.6,
+     "vineboom"
+    ]
+   ]
+  },
+  {
+   "rank": 1,
+   "video": "work/games/v/knife_720.mp4",
+   "words": "work/games/v/knife_720.words.json",
+   "start": 33.3,
+   "end": 45.6,
+   "label": "the poop knife",
+   "emoji": "🔪",
+   "sfx": [
+    [
+     45.4,
+     "bass"
+    ]
+   ]
+  }
+ ],
+ "facecam": [
+  953,
+  0,
+  327,
+  182
+ ]
+}

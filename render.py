@@ -11,7 +11,8 @@ Plan format (times are in SOURCE seconds; the renderer maps them to the sped-up 
     "layout": "split",            # split = facecam top / content bottom; facecam = only his cam; full = whole frame, blurred bars
     "facecam": [x, y, w, h],      # optional, source pixels. Auto-detected if missing
     "content": [x, y, w, h],      # optional, defaults to the whole frame
-    "content_fit": "fill",        # fill (crop to panel) | fit (whole content, blurred bars)
+    "content_fit": "fill",        # fill (crop to panel) | fit (whole content, blurred bars); per segment: "fit"
+    # per segment: "speed": 0.4 (slow-mo), "role": "replay" (instant replay of a jump scare, "snap": false)
     "segments": [                 # played in this order. Typical: payoff teaser as hook, then set-up -> payoff
       {"start": 120.4, "end": 122.0, "role": "hook"},
       {"start": 110.0, "end": 124.5, "role": "main"}
@@ -26,8 +27,8 @@ Plan format (times are in SOURCE seconds; the renderer maps them to the sped-up 
   }]
 }
 Automatic edits added to every clip (turn off with "auto": false):
-  fahhh at 0:00 + zoom-in, camera flash + white flash at every cut, metallic riser ending on the payoff,
-  bass impact + zoom punch + shake on the payoff, music ducked under his voice and dipped during the riser,
+  quiet fahhh at 0:00 ("intro_sfx": false to skip), camera flash + white flash at every cut, metallic riser ending on the payoff,
+  bass impact + small zoom punch + light shake on the payoff, music ducked under his voice and dipped during the riser,
   slow push-in on every shot, word-by-word captions, title box (no progress bar: viewers shouldn't know when it ends).
 """
 import argparse, json, os, re, subprocess, hashlib, shutil
@@ -45,7 +46,7 @@ SFX = {"fahhh": "fahhh.mp3", "flash": "camera flash.mp3", "riser": "metallic ris
 # Joe's voice must sit clearly above everything else: music and every SFX are scaled by this
 # (0.55 = about -5 dB relative to the voice). User request: "increase Joe's volume vs music and SFX".
 BED_GAIN = 0.55
-SFX_GAIN = {"fahhh": 0.55, "flash": 0.5, "riser": 0.5, "right": 0.55, "wrong": 0.25,
+SFX_GAIN = {"fahhh": 0.3, "flash": 0.5, "riser": 0.5, "right": 0.55, "wrong": 0.25,
             "vineboom": 0.75, "bass": 0.8, "pop": 0.8}
 YELLOW, RED, WHITE = (255, 225, 0), (255, 60, 60), (255, 255, 255)
 SUB_RED = (255, 20, 20)
@@ -84,7 +85,11 @@ def read_audio(path, start=None, dur=None, speed=1.0):
         cmd += ["-ss", f"{start:.3f}", "-t", f"{dur:.3f}"]
     cmd += ["-i", path, "-vn"]
     if speed != 1.0:
-        cmd += ["-af", f"atempo={speed}"]
+        f, sp = [], speed
+        while sp < 0.5:  # atempo only goes down to 0.5: chain it for slow-mo
+            f.append("atempo=0.5"); sp /= 0.5
+        f.append(f"atempo={sp}")
+        cmd += ["-af", ",".join(f)]
     cmd += ["-ac", "2", "-ar", str(SR), "-f", "f32le", "-"]
     raw = subprocess.run(cmd, capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
@@ -646,16 +651,17 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     # timeline
     tl, t = [], 0.0
     for s in segs:
-        d = (s["end"] - s["start"]) / speed
-        tl.append(dict(s, o0=t, o1=t + d)); t += d
+        sp = s.get("speed", speed)  # per-segment speed, e.g. 0.4 for a slow-mo replay of a jump scare
+        d = (s["end"] - s["start"]) / sp
+        tl.append(dict(s, sp=sp, o0=t, o1=t + d)); t += d
     total = t
 
     def out_t(src):
         cands = [s for s in tl if s["start"] <= src <= s["end"]]
         if not cands:
             return None
-        s = next((c for c in cands if c.get("role") != "hook"), cands[0])
-        return s["o0"] + (src - s["start"]) / speed
+        s = next((c for c in cands if c.get("role") not in ("hook", "replay")), cands[0])
+        return s["o0"] + (src - s["start"]) / s["sp"]
 
     # events in output time
     ev = []
@@ -666,7 +672,8 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     payoff = out_t(clip["payoff"]) if clip.get("payoff") is not None else None
     riser_start = None
     if auto:
-        ev.append({"ot": 0.0, "sfx": "fahhh", "fx": "zoom_in"})
+        if clip.get("intro_sfx", True):  # keep it, but quieter and with no zoom (user: "sometimes overdone")
+            ev.append({"ot": 0.0, "sfx": "fahhh", "fx": None})
         for s in tl[1:]:
             ev.append({"ot": s["o0"], "sfx": "flash", "fx": "flash"})
         if payoff is not None:
@@ -690,7 +697,7 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
             sub_img = subscribe_img(sub_cfg.get("text", "SUBSCRIBE"), sub_cfg.get("sub", "for more Joe"))
 
     # ---- audio
-    voice = np.concatenate([read_audio(video, s["start"], s["end"] - s["start"], speed) for s in tl])
+    voice = np.concatenate([read_audio(video, s["start"], s["end"] - s["start"], s["sp"]) for s in tl])
     n = int(total * SR)
     voice = np.pad(voice, ((0, max(0, n - len(voice))), (0, 0)))[:n]
     fade = int(0.012 * SR)
@@ -797,11 +804,11 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
                 continue
             f = e.get("fx")
             if f in ("zoom", "zoom_shake"):
-                amp = 0.16 if f == "zoom" else 0.2
+                amp = 0.05 if f == "zoom" else 0.06  # subtle: user asked to chill on the zooms
                 k = min(1, dt / 0.06) if dt < 0.06 else (1 if dt < 0.45 else max(0, 1 - (dt - 0.45) / 0.25))
                 z += amp * k
             if f in ("shake", "zoom_shake") and dt < 0.45:
-                k = (1 - dt / 0.45) * 22
+                k = (1 - dt / 0.45) * 12
                 ox += np.sin(dt * 90) * k; oy += np.cos(dt * 70) * k
             if f == "zoom_in" and dt < 0.5:
                 z += 0.25 * (1 - dt / 0.5) ** 2
@@ -822,7 +829,7 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     for s in tl:
         gx = gw = tgt = None  # each cut re-frames the new shot
         nf = int(round((s["o1"] - s["o0"]) * FPS))
-        frames = read_frames(video, s["start"], s["end"] - s["start"] + 0.2, speed, sw, sh)
+        frames = read_frames(video, s["start"], s["end"] - s["start"] + 0.2, s["sp"], sw, sh)
         last = None
         for k in range(nf):
             src = next(frames, None)
@@ -831,11 +838,18 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
                 src = np.zeros((sh, sw, 3), np.uint8)
             last = src
             t = fi / FPS
-            push = 1.0 + 0.05 * (k / max(1, nf))  # slow push-in per shot
+            push = 1.0 + 0.015 * (k / max(1, nf))  # very slow push-in per shot
             if layout == "split":
                 top = cover(src, fc, W, SPLIT_TOP, focus)
-                bot = (fit_blur(src, content, W, H - SPLIT_TOP) if fit == "fit" else
-                       cover(src, content, W, H - SPLIT_TOP, cfocus))
+                if s.get("crop"):  # per-segment fractional [x, y, w, h] of the source, e.g. to show a jump scare
+                    cx, cy, cw, ch = s["crop"]
+                    cb = [cx * sw, cy * sh, cw * sw, ch * sh]
+                    bot = cover(src, cb, W, H - SPLIT_TOP, (cb[0] + cb[2] / 2, cb[1] + cb[3] / 2))
+                else:
+                    bot = (fit_blur(src, content, W, H - SPLIT_TOP) if s.get("fit", fit) == "fit" else
+                           cover(src, content, W, H - SPLIT_TOP, cfocus))
+                if s.get("brighten"):  # lift dark horror-game footage so the scare reads on a phone
+                    bot = cv2.convertScaleAbs(bot, alpha=s["brighten"], beta=12)
                 frame = np.vstack([zoom(top, push), zoom(bot, push)])
                 cv2.rectangle(frame, (0, SPLIT_TOP - 3), (W, SPLIT_TOP + 3), (0, 0, 0), -1)
             elif layout == "facecam":

@@ -23,6 +23,9 @@ Plan:
   "highlight": ["JOE", "BART"],            # title words drawn in colour
   "highlight_color": "blue",               # blue (default) | yellow | red | "#RRGGBB"
   "title_font": "montserrat",              # montserrat (default, like the references) | anton
+  "facecam": [x, y, w, h],                 # gaming streams: source-pixel box of the streamer's cam -> cam on top,
+                                           # gameplay below (item "box" picks the gameplay part). Without it,
+                                           # IRL group framing is used (it would lock onto the cam overlay)
   "layout": "overlay",                     # overlay (list over the video, default) | below (list in a panel under it)
   "teaser": 2.0,                           # optional: open on this many seconds of the #1 moment, list full
   "items": [                               # play order = list order; give #N first, #1 last
@@ -187,13 +190,22 @@ def note_img(text):
 class Framer:
     """Same group framing as render.py's track layout: keep everyone talking in frame, move smoothly."""
 
-    def __init__(self, sw, sh, box=None, ph=PANEL_H):
+    def __init__(self, sw, sh, box=None, ph=PANEL_H, facecam=None, fc_h=500):
         self.sw, self.sh, self.box, self.ph = sw, sh, box, ph
+        self.fc, self.fc_h = facecam, fc_h
         self.minw = min(sw, sh * W / ph)
         self.gx = self.gw = self.tgt = None
 
     def __call__(self, src, k):
         sw, sh = self.sw, self.sh
+        if self.fc:  # gaming stream: streamer's cam on top, gameplay (or the item's box of it) below
+            top = r.cover(src, self.fc, W, self.fc_h)
+            b = self.box or [0, 0, min(1.0, self.fc[0] / sw), 1]  # default: the game left of the cam overlay
+            gb = [b[0] * sw, b[1] * sh, b[2] * sw, b[3] * sh]
+            bot = r.cover(src, gb, W, self.ph - self.fc_h)
+            out = np.vstack([top, bot])
+            out[self.fc_h - 3:self.fc_h + 3] = 0
+            return out
         if self.box:
             b = self.box
             return r.fit_blur(src, [b[0] * sw, b[1] * sh, b[2] * sw, b[3] * sh], W, self.ph)
@@ -329,7 +341,8 @@ def build(plan, outdir, preview=False, whisper_model="small.en"):
         sw0, sh0 = r.probe(video)
         sc = min(1.0, 1920 / sw0)
         sw, sh = int(sw0 * sc) // 2 * 2, int(sh0 * sc) // 2 * 2
-        framer = Framer(sw, sh, it.get("box"), ph)
+        fc = it.get("facecam", plan.get("facecam"))
+        framer = Framer(sw, sh, it.get("box"), ph, [v * sc for v in fc] if fc else None)
         teaser = it.get("teaser")
         if not teaser:
             shown.add(it["rank"])

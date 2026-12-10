@@ -119,22 +119,58 @@
    ],
    "segments": [
     {
-     "start": 18.8,
+     "start": 18.3,
      "end": 21.5,
-     "role": "hook"
+     "role": "hook",
+     "snap": false,
+     "crop": [
+      0.25,
+      0,
+      0.533,
+      1
+     ],
+     "brighten": 1.5
     },
     {
-     "start": 11.1,
-     "end": 23.0,
-     "role": "main"
+     "start": 11.0,
+     "end": 18.3,
+     "role": "main",
+     "snap": false
     },
     {
-     "start": 27.5,
-     "end": 31.9,
+     "start": 18.3,
+     "end": 21.0,
+     "role": "main",
+     "snap": false,
+     "crop": [
+      0.25,
+      0,
+      0.533,
+      1
+     ],
+     "brighten": 1.5
+    },
+    {
+     "start": 18.4,
+     "end": 19.0,
+     "role": "replay",
+     "speed": 0.3,
+     "snap": false,
+     "crop": [
+      0.25,
+      0,
+      0.533,
+      1
+     ],
+     "brighten": 1.5
+    },
+    {
+     "start": 27.4,
+     "end": 32.0,
      "role": "main"
     }
    ],
-   "payoff": 19.1,
+   "payoff": 18.7,
    "hook_text": "THE PAINTING GOT HIM",
    "thumb_text": "THE PAINTING SCARED ME",
    "speed": 1.1,
@@ -152,7 +188,8 @@
    ],
    "tags": "#joebartolozzi #gaming #funny #horror",
    "description": "A falling painting is all it took.",
-   "fix": {}
+   "fix": {},
+   "intro_sfx": false
   },
   {
    "id": "g_rv_toilet",
@@ -287,12 +324,33 @@
     {
      "start": 23.6,
      "end": 26.5,
-     "role": "hook"
+     "role": "hook",
+     "fit": "fit",
+     "snap": false,
+     "brighten": 1.5
     },
     {
-     "start": 12.2,
+     "start": 12.0,
+     "end": 24.4,
+     "role": "main",
+     "snap": false
+    },
+    {
+     "start": 24.4,
      "end": 26.5,
-     "role": "main"
+     "role": "main",
+     "fit": "fit",
+     "snap": false,
+     "brighten": 1.5
+    },
+    {
+     "start": 24.6,
+     "end": 25.9,
+     "role": "replay",
+     "fit": "fit",
+     "speed": 0.4,
+     "snap": false,
+     "brighten": 1.5
     },
     {
      "start": 32.8,
@@ -321,7 +379,8 @@
    ],
    "tags": "#joebartolozzi #gaming #funny #horror",
    "description": "Joe was not ready to go to sleep.",
-   "fix": {}
+   "fix": {},
+   "intro_sfx": false
   },
   {
    "id": "g_narc",

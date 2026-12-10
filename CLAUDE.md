@@ -8,11 +8,18 @@
   a jump scare, a fail), 5-12 s each, labels written like a meme caption ("Use Your Brain", "They're in the walls").
   Unlike the reference Shorts, the user wants SFX: pop on each label + one punchline hit per moment (vary them).
   Music in compilations: the user prefers faint music (default, ducked under speech).
+  Order: do NOT go least→most funny. Mix it for retention: open with a weaker one, then the second best, etc.
+  (e.g. play #3, #5, #2, #4, #1; #1 still last). Gaming streams: set plan `"facecam"` so cam sits on top, game below.
 
 ## Standing preferences (apply to everything new; never redo already-delivered clips unless asked)
 - "From now on" means future clips only; don't re-render past ones.
 - No progress bar.
 - Joe's voice must be clearly louder than music and SFX (`BED_GAIN` in render.py scales all music/SFX, also used by compile.py).
+- Intro `fahhh` is liked but can feel overdone: it's quiet now, no zoom; skip it (`"intro_sfx": false`) when the
+  clip already opens on a scream/scare.
+- Go easy on zooms: small punch-ins and light shake only.
+- Jump scares: what scares him must be clearly visible (crop/brighten the gameplay, slow-mo `replay` segment,
+  `"snap": false` so the scare frame isn't cut). If it's not actually on screen in the VOD, say so.
 - Keep the `wrong` buzzer quiet and at most one per clip.
 - Every cut and the ending must land in a pause: nobody mid-sentence (snap_to_pauses does this; check the printed cuts).
 - If several people are in focus/talking, keep them all in frame (track layout / group framing).
