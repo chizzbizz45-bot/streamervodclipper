@@ -1,0 +1,275 @@
+{
+ "clips": [
+  {
+   "id": "r_mouse",
+   "video": "work/react/v/mouse_720.mp4",
+   "words": "work/react/v/mouse_720.words.json",
+   "layout": "track",
+   "segments": [
+    {
+     "start": 46.0,
+     "end": 49.5,
+     "role": "hook"
+    },
+    {
+     "start": 41.0,
+     "end": 58.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 46.5,
+   "hook_text": "3 YEARS OF THUMB GRIME",
+   "thumb_text": "HE NEVER CLEANED IT",
+   "speed": 1.1,
+   "music": "awkward",
+   "events": [],
+   "emphasis": [
+    "grimy",
+    "disgusting",
+    "thumbprint",
+    "three",
+    "years"
+   ],
+   "description": "Joe showed chat his mouse. Chat wanted a refund.",
+   "tags": "#joebartolozzi #joebart #funny #streamer",
+   "flash": "first_last",
+   "fix": {},
+   "thumb": {
+    "t": 44.0
+   }
+  },
+  {
+   "id": "r_squirt",
+   "video": "work/react/v/squirt_720.mp4",
+   "words": "work/react/v/squirt_720.words.json",
+   "layout": "split",
+   "segments": [
+    {
+     "start": 37.4,
+     "end": 40.6,
+     "role": "hook"
+    },
+    {
+     "start": 29.7,
+     "end": 50.8,
+     "role": "main"
+    }
+   ],
+   "payoff": 39.6,
+   "hook_text": "JOE WOULD BE THE WORST CASHIER",
+   "thumb_text": "SPEAK UP SQUIRT",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [
+    {
+     "t": 39.9,
+     "sfx": "vineboom"
+    }
+   ],
+   "emphasis": [
+    "squirt",
+    "loser",
+    "chest",
+    "louder"
+   ],
+   "description": "Joe reviews the Hardee's training video.",
+   "tags": "#joebartolozzi #joebart #funny #streamer",
+   "flash": "first_last",
+   "fix": {},
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ]
+  },
+  {
+   "id": "r_mcdoo",
+   "video": "work/react/v/mcdoo_720.mp4",
+   "words": "work/react/v/mcdoo_720.words.json",
+   "layout": "split",
+   "segments": [
+    {
+     "start": 57.9,
+     "end": 62.0,
+     "role": "hook"
+    },
+    {
+     "start": 12.6,
+     "end": 21.0,
+     "role": "main"
+    },
+    {
+     "start": 38.8,
+     "end": 47.5,
+     "role": "main"
+    },
+    {
+     "start": 57.9,
+     "end": 65.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 58.5,
+   "hook_text": "MCDONALD'S SPAGHETTI??",
+   "thumb_text": "NEXT LEVEL SLOP",
+   "speed": 1.1,
+   "music": "awkward",
+   "events": [
+    {
+     "t": 63.5,
+     "sfx": "vineboom"
+    }
+   ],
+   "emphasis": [
+    "foul",
+    "mcdew",
+    "spaghetti",
+    "slop",
+    "gross"
+   ],
+   "description": "Burger McDew is not real. It can't be.",
+   "tags": "#joebartolozzi #joebart #funny #streamer",
+   "flash": "first_last",
+   "fix": {},
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ]
+  },
+  {
+   "id": "r_alexandria",
+   "video": "work/react/v/alexandria_720.mp4",
+   "words": "work/react/v/alexandria_720.words.json",
+   "layout": "split",
+   "segments": [
+    {
+     "start": 45.4,
+     "end": 53.6,
+     "role": "hook"
+    },
+    {
+     "start": 36.5,
+     "end": 58.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 50.3,
+   "hook_text": "JOE'S HOT TAKE ON ANCIENT HISTORY",
+   "thumb_text": "ONE ROOM??",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [],
+   "emphasis": [
+    "stupid",
+    "room",
+    "copies",
+    "alexandria"
+   ],
+   "description": "Joe found the real villain of history.",
+   "tags": "#joebartolozzi #joebart #funny #streamer #history",
+   "flash": "first_last",
+   "fix": {},
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ]
+  },
+  {
+   "id": "r_chickfila",
+   "video": "work/react/v/chickfila_720.mp4",
+   "words": "work/react/v/chickfila_720.words.json",
+   "layout": "split",
+   "segments": [
+    {
+     "start": 52.0,
+     "end": 56.6,
+     "role": "hook"
+    },
+    {
+     "start": 44.6,
+     "end": 63.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 54.4,
+   "hook_text": "JOE HAS BEEF WITH CHICK-FIL-A",
+   "thumb_text": "UNTUCK IT",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [],
+   "emphasis": [
+    "tucked",
+    "hedge",
+    "fund",
+    "chick-fil-a",
+    "untuck"
+   ],
+   "description": "Why is your shirt tucked in at Chick-fil-A?",
+   "tags": "#joebartolozzi #joebart #funny #streamer",
+   "flash": "first_last",
+   "fix": {},
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ]
+  },
+  {
+   "id": "r_million",
+   "video": "work/react/v/million_720.mp4",
+   "words": "work/react/v/million_720.words.json",
+   "layout": "split",
+   "segments": [
+    {
+     "start": 80.3,
+     "end": 85.8,
+     "role": "hook"
+    },
+    {
+     "start": 44.0,
+     "end": 64.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 46.5,
+   "hook_text": "HOW MUCH DOES JOE MAKE?",
+   "thumb_text": "400 MILLION?",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [
+    {
+     "t": 84.5,
+     "sfx": "vineboom"
+    }
+   ],
+   "emphasis": [
+    "400",
+    "million",
+    "money",
+    "drunk"
+   ],
+   "description": "Chat thinks Joe makes 400 million a year.",
+   "tags": "#joebartolozzi #joebart #funny #streamer",
+   "flash": "first_last",
+   "fix": {},
+   "facecam": [
+    953,
+    233,
+    327,
+    182
+   ],
+   "content": [
+    0,
+    0,
+    1010,
+    690
+   ]
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "clips": [
+  {
+   "id": "f_saggy",
+   "video": "work/fort/v/saggy_720.mp4",
+   "words": "work/fort/v/saggy_720.words.json",
+   "layout": "track",
+   "segments": [
+    {
+     "start": 35.0,
+     "end": 38.5,
+     "role": "hook",
+     "focus_x": 0.36,
+     "snap": false
+    },
+    {
+     "start": 28.7,
+     "end": 33.9,
+     "role": "main",
+     "snap": false
+    },
+    {
+     "start": 33.9,
+     "end": 40.5,
+     "role": "main",
+     "focus_x": 0.36,
+     "snap": false
+    },
+    {
+     "start": 40.5,
+     "end": 54.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 36.0,
+   "hook_text": "CHAT CALLED JOE SAGGY BUTT",
+   "thumb_text": "SAGGY BUTT?",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [],
+   "emphasis": [
+    "saggy",
+    "butt",
+    "waist",
+    "dickheads",
+    "use"
+   ],
+   "description": "Chat said saggy butt. Joe had to defend himself.",
+   "tags": "#joebartolozzi #joebart #funny #streamer",
+   "flash": "first_last",
+   "fix": {}
+  },
+  {
+   "id": "f_happening",
+   "video": "work/fort/v/happening_720.mp4",
+   "words": "work/fort/v/happening_720.words.json",
+   "layout": "track",
+   "segments": [
+    {
+     "start": 34.2,
+     "end": 38.6,
+     "role": "hook"
+    },
+    {
+     "start": 27.5,
+     "end": 39.0,
+     "role": "main"
+    },
+    {
+     "start": 64.5,
+     "end": 76.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 34.4,
+   "hook_text": "JOE'S CAMERA GOT POSSESSED",
+   "thumb_text": "WHAT IS HAPPENING",
+   "speed": 1.1,
+   "music": "awkward",
+   "events": [],
+   "emphasis": [
+    "happening",
+    "hair",
+    "plastic"
+   ],
+   "description": "The webcam had other plans.",
+   "tags": "#joebartolozzi #joebart #funny #streamer",
+   "flash": "first_last",
+   "fix": {}
+  },
+  {
+   "id": "f_deal",
+   "video": "work/fort/v/deal_720.mp4",
+   "words": "work/fort/v/deal_720.words.json",
+   "layout": "track",
+   "segments": [
+    {
+     "start": 25.0,
+     "end": 53.5,
+     "role": "main"
+    }
+   ],
+   "payoff": 49.1,
+   "hook_text": "CHAT REJECTED THE DEAL TOO FAST",
+   "thumb_text": "TRASH DEAL REJECTED",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [
+    {
+     "t": 51.8,
+     "sfx": "vineboom"
+    }
+   ],
+   "emphasis": [
+    "deal",
+    "rejected",
+    "thousand",
+    "free"
+   ],
+   "description": "Chat said no before Joe even said the deal.",
+   "tags": "#joebartolozzi #joebart #funny #streamer",
+   "flash": "first_last",
+   "fix": {},
+   "thumb": {
+    "t": 35.0
+   }
+  },
+  {
+   "id": "f_fawning",
+   "video": "work/fort/v/fawning_720.mp4",
+   "words": "work/fort/v/fawning_720.words.json",
+   "layout": "split",
+   "segments": [
+    {
+     "start": 44.6,
+     "end": 50.5,
+     "role": "hook"
+    },
+    {
+     "start": 17.3,
+     "end": 25.5,
+     "role": "main"
+    },
+    {
+     "start": 41.2,
+     "end": 52.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 45.5,
+   "hook_text": "JOE MISSPELLED IT",
+   "thumb_text": "I SPELLED IT WRONG",
+   "speed": 1.1,
+   "music": "rage",
+   "events": [],
+   "emphasis": [
+    "fawning",
+    "wrong",
+    "freak"
+   ],
+   "description": "He knew the answer. Spelling did not.",
+   "tags": "#joebartolozzi #joebart #funny #streamer #krillion",
+   "flash": "first_last",
+   "fix": {},
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "content": [
+    420,
+    0,
+    440,
+    720
+   ]
+  },
+  {
+   "id": "f_gob",
+   "video": "work/fort/v/gob_720.mp4",
+   "words": "work/fort/v/gob_720.words.json",
+   "layout": "split",
+   "segments": [
+    {
+     "start": 49.0,
+     "end": 53.4,
+     "role": "hook"
+    },
+    {
+     "start": 39.4,
+     "end": 60.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 49.5,
+   "hook_text": "NAME A 3 LETTER BODY PART",
+   "thumb_text": "WHAT IS A GOB",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [],
+   "emphasis": [
+    "gob",
+    "body",
+    "part",
+    "animal"
+   ],
+   "description": "What is a gob? Nobody knows.",
+   "tags": "#joebartolozzi #joebart #funny #streamer #krillion",
+   "flash": "first_last",
+   "fix": {},
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "content": [
+    420,
+    0,
+    440,
+    720
+   ]
+  },
+  {
+   "id": "f_pizzas",
+   "video": "work/fort/v/pizzas_720.mp4",
+   "words": "work/fort/v/pizzas_720.words.json",
+   "layout": "split",
+   "segments": [
+    {
+     "start": 44.7,
+     "end": 49.6,
+     "role": "hook"
+    },
+    {
+     "start": 34.5,
+     "end": 50.0,
+     "role": "main"
+    },
+    {
+     "start": 61.6,
+     "end": 67.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 45.0,
+   "hook_text": "NOBODY EATS SOGGY WHEAT",
+   "thumb_text": "NINE PIZZAS??",
+   "speed": 1.1,
+   "music": "funny",
+   "events": [],
+   "emphasis": [
+    "pizzas",
+    "soggy",
+    "wheat",
+    "waffles"
+   ],
+   "description": "Which planet one did you learn in school?",
+   "tags": "#joebartolozzi #joebart #funny #streamer #krillion",
+   "flash": "first_last",
+   "fix": {},
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "content": [
+    420,
+    0,
+    440,
+    720
+   ]
+  },
+  {
+   "id": "f_leftone",
+   "video": "work/fort/v/leftone_720.mp4",
+   "words": "work/fort/v/leftone_720.words.json",
+   "layout": "split",
+   "segments": [
+    {
+     "start": 77.0,
+     "end": 82.5,
+     "role": "hook"
+    },
+    {
+     "start": 62.9,
+     "end": 86.0,
+     "role": "main"
+    }
+   ],
+   "payoff": 76.5,
+   "hook_text": "JOE GOT GREEDY",
+   "thumb_text": "HE GOT GREEDY",
+   "speed": 1.1,
+   "music": "rage",
+   "events": [],
+   "emphasis": [
+    "greedy",
+    "left",
+    "stupid"
+   ],
+   "description": "Never get greedy in a drinking game.",
+   "tags": "#joebartolozzi #joebart #funny #streamer #gaming",
+   "flash": "first_last",
+   "fix": {},
+   "facecam": [
+    953,
+    0,
+    327,
+    182
+   ],
+   "content": [
+    0,
+    0,
+    950,
+    720
+   ]
+  }
+ ]
+}
