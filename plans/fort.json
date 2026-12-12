@@ -10,26 +10,15 @@
      "start": 35.0,
      "end": 38.5,
      "role": "hook",
-     "focus_x": 0.36,
-     "snap": false
+     "snap": false,
+     "focus_x": 0.4
     },
     {
      "start": 28.7,
-     "end": 33.9,
-     "role": "main",
-     "snap": false
-    },
-    {
-     "start": 33.9,
-     "end": 40.5,
-     "role": "main",
-     "focus_x": 0.36,
-     "snap": false
-    },
-    {
-     "start": 40.5,
      "end": 54.0,
-     "role": "main"
+     "role": "main",
+     "focus_x": 0.4,
+     "tight": false
     }
    ],
    "payoff": 36.0,
@@ -48,7 +37,8 @@
    "description": "Chat said saggy butt. Joe had to defend himself.",
    "tags": "#joebartolozzi #joebart #funny #streamer",
    "flash": "first_last",
-   "fix": {}
+   "fix": {},
+   "focus_x": 0.4
   },
   {
    "id": "f_happening",
@@ -64,7 +54,8 @@
     {
      "start": 27.5,
      "end": 39.0,
-     "role": "main"
+     "role": "main",
+     "tight": false
     },
     {
      "start": 64.5,
@@ -101,7 +92,7 @@
     }
    ],
    "payoff": 49.1,
-   "hook_text": "CHAT REJECTED THE DEAL TOO FAST",
+   "hook_text": "CHAT DIDN'T EVEN LET HIM FINISH",
    "thumb_text": "TRASH DEAL REJECTED",
    "speed": 1.1,
    "music": "funny",
@@ -290,7 +281,7 @@
     }
    ],
    "payoff": 76.5,
-   "hook_text": "JOE GOT GREEDY",
+   "hook_text": "HE GOT GREEDY IN A DRINKING GAME",
    "thumb_text": "HE GOT GREEDY",
    "speed": 1.1,
    "music": "rage",

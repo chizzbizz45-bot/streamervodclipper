@@ -13,6 +13,11 @@
   (e.g. play #3, #5, #4, #1, #2). Compilations get the subscribe pop-up too (default: 1.2 s into the 2nd moment). Gaming streams: set plan `"facecam"` so cam sits on top, game below.
 
 ## Standing preferences (apply to everything new; never redo already-delivered clips unless asked)
+- #1 RULE: nobody should be able to scroll past. First second = the funniest visual/line (hook), hook text is a
+  curiosity gap about Joe ("CHAT DIDN'T EVEN LET HIM FINISH"), no dead air (render.py jump-cuts quiet word gaps
+  > 0.7 s; `"tight": false` on a segment with a silent visual gag), payoff early, end right on the laugh, and every
+  clip must make the viewer actually laugh. No build-up riser SFX (off by default; `"riser": true` to bring back).
+- No unnecessary transitions inside one continuous moment (one segment, not several, when it's the same shot).
 - "From now on" means future clips only; don't re-render past ones.
 - No progress bar.
 - Joe's voice must be clearly louder than music and SFX (`BED_GAIN` in render.py scales all music/SFX, also used by compile.py).

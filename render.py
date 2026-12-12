@@ -27,7 +27,8 @@ Plan format (times are in SOURCE seconds; the renderer maps them to the sped-up 
   }]
 }
 Automatic edits added to every clip (turn off with "auto": false):
-  quiet fahhh at 0:00 ("intro_sfx": false to skip), camera flash + white flash at every cut (not into/out of a replay), metallic riser ending on the payoff,
+  quiet fahhh at 0:00 ("intro_sfx": false to skip), camera flash + white flash at every cut (not into a replay), dead air inside shots cut out ("tighten"),
+  build-up riser only with "riser": true,
   bass impact + small zoom punch + light shake on the payoff, music ducked under his voice and dipped during the riser,
   slow push-in on every shot, word-by-word captions, title box (no progress bar: viewers shouldn't know when it ends).
 """
@@ -657,6 +658,33 @@ def snap_to_pauses(start, end, words, env=None, back=2.5, fwd=1.5, min_gap=0.28,
     return round(start, 3), round(end, 3)
 
 
+def tighten(segs, words, env, max_gap=0.7, keep=0.15):
+    """Split main segments at quiet word gaps longer than max_gap and drop the dead air (keep 0.15 s each side).
+    The pieces are marked "tight": jump cuts with no flash and no re-framing. "tight": false on a segment skips it
+    (e.g. a silent visual gag)."""
+    quiet_thr = np.percentile(env, 35) if env is not None and len(env) else None
+    out = []
+    for s in segs:
+        if s.get("role") in ("hook", "replay") or s.get("tight") is False or s.get("speed"):
+            out.append(s); continue
+        ws = sorted([w for w in words if s["start"] <= w["s"] and w["e"] <= s["end"]], key=lambda w: w["s"])
+        cuts = []
+        for p, n in zip(ws, ws[1:]):
+            a, b = p["e"] + keep, n["s"] - keep
+            if n["s"] - p["e"] > max_gap and b > a:
+                seg = env[int(a * 100):int(b * 100)] if quiet_thr is not None else []
+                if quiet_thr is None or len(seg) == 0 or np.percentile(seg, 90) <= quiet_thr * 1.6:
+                    cuts.append((a, b))
+        st = s["start"]
+        for i, (a, b) in enumerate(cuts):
+            out.append(dict(s, start=st, end=a, tight=i > 0 or s.get("tight", False)))
+            st = b
+        out.append(dict(s, start=st, end=s["end"], tight=bool(cuts) or s.get("tight", False)))
+        if cuts:
+            print(f"[jumpcut] removed {sum(b - a for a, b in cuts):.1f}s of dead air in {len(cuts)} gaps")
+    return out
+
+
 # ---------------------------------------------------------------- main render
 def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", words=None):
     cid = clip["id"]
@@ -673,6 +701,8 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
                              else (s["start"], s["end"])]]
         for s in segs:
             print(f"[{cid}] cut {s['role']:4} {s['start']:.2f}-{s['end']:.2f}")
+        if clip.get("tighten", True):  # cut dead air inside shots (only quiet gaps, so laughs/screams stay)
+            segs = tighten(segs, words, env, clip.get("max_gap", 0.7))
     auto = clip.get("auto", True)
 
     # timeline
@@ -702,20 +732,24 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
         if clip.get("intro_sfx", True):  # keep it, but quieter and with no zoom (user: "sometimes overdone")
             ev.append({"ot": 0.0, "sfx": "fahhh", "fx": None})
         only_key = clip.get("flash") == "intro_replay"  # flash only after the hook and after the slow-mo replay
+        real = [i for i in range(1, len(tl)) if not tl[i].get("tight")]  # jump cuts inside a shot never flash
         for i, s in enumerate(tl[1:], 1):
             prev = tl[i - 1].get("role")
+            if i not in real:
+                continue
             if only_key and prev not in ("hook", "replay"):
                 continue
-            if clip.get("flash") == "first_last" and i not in (1, len(tl) - 1):
+            if clip.get("flash") == "first_last" and i not in (real[0], real[-1]):
                 continue  # flash only on the first and the last transition
             if s.get("role") == "replay" or (prev == "replay" and not only_key):
                 continue  # never flash going into a slow-mo replay (user: "it ruins it")
             ev.append({"ot": s["o0"], "sfx": "flash", "fx": "flash"})
-        if payoff is not None:
+        if payoff is not None and clip.get("riser", False):  # build-up riser: off by default (user removed it)
             rl = len(sfx("riser")) / SR
             prev_cut = max([s["o0"] for s in tl if s["o0"] <= payoff] + [0])
             riser_start = max(prev_cut + 0.3, payoff - rl)
             ev.append({"ot": riser_start, "sfx": "riser", "fx": None, "end": payoff})
+        if payoff is not None:
             ev.append({"ot": payoff, "sfx": "bass", "fx": "zoom_shake"})
 
     # subscribe pop-up (plan: "subscribe": false to turn off, or {"t"/"out", "text", "sub"})
@@ -861,8 +895,10 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
          "-movflags", "+faststart", os.path.join(outdir, f"{cid}.mp4")], stdin=subprocess.PIPE)
     fi = 0
     track_x, fixed_x = None, clip.get("focus_x")
+    gx = gw = tgt = None
     for s in tl:
-        gx = gw = tgt = None  # each cut re-frames the new shot
+        if not s.get("tight"):
+            gx = gw = tgt = None  # each real cut re-frames the new shot (jump cuts keep the framing)
         nf = int(round((s["o1"] - s["o0"]) * FPS))
         frames = read_frames(video, s["start"], s["end"] - s["start"] + 0.2, s["sp"], sw, sh)
         last = None
