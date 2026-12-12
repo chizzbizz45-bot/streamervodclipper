@@ -732,7 +732,7 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
         if clip.get("intro_sfx", True):  # keep it, but quieter and with no zoom (user: "sometimes overdone")
             ev.append({"ot": 0.0, "sfx": "fahhh", "fx": None})
         only_key = clip.get("flash") == "intro_replay"  # flash only after the hook and after the slow-mo replay
-        real = [i for i in range(1, len(tl)) if not tl[i].get("tight")]  # jump cuts inside a shot never flash
+        real = [i for i in range(1, len(tl)) if not (tl[i].get("tight") or tl[i].get("cont"))]  # jump cuts inside a shot never flash
         for i, s in enumerate(tl[1:], 1):
             prev = tl[i - 1].get("role")
             if i not in real:
@@ -897,7 +897,7 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
     track_x, fixed_x = None, clip.get("focus_x")
     gx = gw = tgt = None
     for s in tl:
-        if not s.get("tight"):
+        if not (s.get("tight") or s.get("cont")):
             gx = gw = tgt = None  # each real cut re-frames the new shot (jump cuts keep the framing)
         nf = int(round((s["o1"] - s["o0"]) * FPS))
         frames = read_frames(video, s["start"], s["end"] - s["start"] + 0.2, s["sp"], sw, sh)
@@ -946,7 +946,10 @@ def render_clip(clip, video, outdir, preview=False, whisper_model="small.en", wo
                     gx += (tgt[0] - gx) * 0.06
                     gw += (tgt[1] - gw) * (0.12 if tgt[1] > gw else 0.03)  # widen fast, tighten slowly
                 if s.get("focus_x") is not None:
-                    gx = s["focus_x"] * sw
+                    if s.get("cont"):  # continuous shot: glide the camera to the new spot instead of jumping
+                        gx += (s["focus_x"] * sw - gx) * 0.12
+                    else:
+                        gx = s["focus_x"] * sw
                 x0 = min(max(0, gx - gw / 2), sw - gw)
                 frame = zoom(fit_blur(src, [x0, 0, gw, sh], W, H), push)
             else:

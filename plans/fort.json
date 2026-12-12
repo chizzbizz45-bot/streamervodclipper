@@ -11,14 +11,30 @@
      "end": 38.5,
      "role": "hook",
      "snap": false,
-     "focus_x": 0.4
+     "focus_x": 0.36
     },
     {
      "start": 28.7,
-     "end": 54.0,
+     "end": 33.9,
      "role": "main",
-     "focus_x": 0.4,
+     "snap": false,
      "tight": false
+    },
+    {
+     "start": 33.9,
+     "end": 40.5,
+     "role": "main",
+     "snap": false,
+     "tight": false,
+     "cont": true,
+     "focus_x": 0.36
+    },
+    {
+     "start": 40.5,
+     "end": 53.6,
+     "role": "main",
+     "cont": true,
+     "snap": false
     }
    ],
    "payoff": 36.0,

@@ -1,0 +1,31 @@
+{
+ "clips": [
+  {
+   "id": "f_again_part1",
+   "video": "work/fort/v/happening_720.mp4",
+   "words": "work/fort/v/happening_720.words.json",
+   "layout": "track",
+   "segments": [
+    {
+     "start": 27.6,
+     "end": 38.9,
+     "role": "main",
+     "tight": false
+    }
+   ],
+   "hook_text": "",
+   "thumb_text": "IT ALMOST HAPPENED AGAIN",
+   "speed": 1.0,
+   "music": "assets/music/scary/Gathering Darkness.mp3",
+   "intro_sfx": false,
+   "subscribe": false,
+   "events": [],
+   "emphasis": [
+    "happening"
+   ],
+   "fix": {},
+   "description": "",
+   "tags": ""
+  }
+ ]
+}
